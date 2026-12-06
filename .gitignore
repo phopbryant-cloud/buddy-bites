@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+# Left over from the old two-copy setup (index.html is now the home-screen version itself)
+site/
+build_site.py
