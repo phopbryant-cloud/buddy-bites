@@ -85,7 +85,7 @@ button{cursor:pointer}
 @keyframes twk{from{opacity:1}to{opacity:.3}}
 @keyframes fall{from{transform:translateY(0)}to{transform:translateY(110px)}}
 .sun{position:absolute;right:13%;top:9%;width:44px;height:44px;padding:0;border-radius:50%;background:var(--sun);border:var(--edge);box-shadow:0 0 0 9px rgba(255,201,60,.3),0 0 0 20px rgba(255,201,60,.14);transition:transform 1.6s ease,opacity 1.6s}
-.night .sun{transform:translateY(300px);opacity:0}
+.night .sun{transform:translateY(300px);opacity:0;pointer-events:none}
 .moon{position:absolute;left:10%;top:6%;font-size:40px;line-height:1;transform:translateY(-90px);opacity:0;transition:transform 1.6s ease,opacity 1.6s;z-index:210;width:44px}
 .moon .ic{width:100%}
 .night .moon{transform:none;opacity:1}
@@ -128,7 +128,7 @@ button{cursor:pointer}
 .tlabel{flex:none;align-self:center;font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);writing-mode:vertical-rl;transform:rotate(180deg)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px}
 .toolbar b{font-family:var(--display);margin-right:auto}
-.say{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;border:var(--edge);border-radius:999px;padding:4px 14px;font:800 15px var(--display);z-index:220;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.say{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;border:var(--edge);border-radius:999px;padding:4px 14px;font:800 15px var(--display);z-index:220;pointer-events:none;width:max-content;max-width:92%;text-align:center;line-height:1.25;border-radius:18px}
 .say:empty{display:none}
 .fx{position:absolute;inset:0;pointer-events:none}
 .fx span{position:absolute;line-height:0}
@@ -214,7 +214,8 @@ button{cursor:pointer}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;font:800 12px var(--body);color:var(--ink);text-decoration:none;border:2px solid transparent}
 .tabs a svg{width:26px;height:26px}
 .tabs a[aria-current="page"]{background:var(--sun);border-color:var(--ink)}
-.tabs a{position:relative}
+.tabs a{position:relative;white-space:nowrap}
+@media (max-width:380px){ .tabs a{font-size:11px} }
 .tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);width:13px;height:13px;border-radius:50%;background:var(--coral-d);border:2px solid #fff}
 
 /* sheet */
@@ -617,6 +618,18 @@ function starter(){
 /* starting spot for a new thing, kept fully inside the scene however wide it is */
 const spot=(id,i)=>{const it=ITEMS.find(a=>a.id===id)||{w:14},h=it.w/2+2;return {x:Math.min(100-h,Math.max(h,[16,84,32,68,10,90,24,76][i%8])),y:it.c==='furniture'?70:86,s:1}};
 const PSPOT=[50,22,78,36,64,10,90,50];
+const strs=v=>(Array.isArray(v)?v:[]).filter(i=>typeof i==='string');
+/* one saved day, with every part forced into the shape the app expects; null if it is not a day at all */
+function cleanDay(x){if(!x||typeof x!=='object'||Array.isArray(x))return null;
+  const m=x.m&&typeof x.m==='object'?x.m:{},isSlot=k=>SLOTS.some(a=>a[0]===k);x.m={};for(const [k] of SLOTS)x.m[k]=strs(m[k]);
+  x.ex=typeof x.ex==='string'?x.ex:null;x.exat=isSlot(x.exat)?x.exat:null;
+  if(x.log&&typeof x.log==='object'&&typeof x.log.step==='string'){x.log.c=CNAME[x.log.c]?x.log.c:null;x.log.no=strs(x.log.no);x.log.yes=strs(x.log.yes)}else x.log=null;
+  if(x.rate&&typeof x.rate==='object'&&!Array.isArray(x.rate)){for(const k of Object.keys(x.rate)){const r=x.rate[k];
+    if(!r||typeof r!=='object'||!isSlot(k)){delete x.rate[k];continue}
+    r.c=CNAME[r.c]?r.c:'';r.no=strs(r.no);r.yes=strs(r.yes);r.foods=strs(r.foods);r.note=typeof r.note==='string'?r.note:''}}else delete x.rate;
+  for(const k of ['er','ew'])if(x[k]&&(typeof x[k]!=='object'||Array.isArray(x[k])))delete x[k];
+  const ns=(Array.isArray(x.notes)?x.notes:[]).filter(n=>n&&typeof n==='object'&&typeof n.text==='string');if(ns.length)x.notes=ns;else delete x.notes;
+  return x}
 function fresh(){return {v:1,updatedAt:0,onboarded:false,kid:'',pets:{},active:'cat',scene:'meadow',placed:[],paws:0,owned:[],foods:starter(),days:{},wb:{},bw:{},wk:{},pin:'',fv:2,place:{},out:[],ppos:{},snd:false,talk:false,lastBackup:0}}
 function normalize(r){
   const b=fresh(); if(!r||typeof r!=='object')return b;
@@ -642,12 +655,22 @@ function normalize(r){
   if(s.pets[s.active]&&!s.out.includes(s.active))s.out.push(s.active);
   Object.keys(s.pets).forEach((sp,i)=>{const q=s.ppos[sp];if(!q||typeof q.x!=='number'||typeof q.y!=='number')s.ppos[sp]={x:PSPOT[i%8],y:97}});
   if(r.fv!==2){s.foods=starter();s.days={};s.wb={};s.bw={};s.wk={};s.fv=2;s.updatedAt=Date.now()} // her real food list replaces the examples
-  for(const f of s.foods){if(!Array.isArray(f.meals)||!f.meals.length)f.meals=['ld'];if(!['fv','carb','o'].includes(f.g))f.g='o'}
+  /* repair anything damaged in saved data so one bad value can never stop the app from opening */
+  s.foods=s.foods.filter(f=>f&&typeof f==='object'&&typeof f.id==='string');
+  for(const f of s.foods){f.name=String(f.name||'Food');f.emoji=typeof f.emoji==='string'&&f.emoji?f.emoji:'🍽️';if(f.kind!=='explore')f.kind='safe';
+    f.cousinOf=typeof f.cousinOf==='string'?f.cousinOf:null;f.diff=typeof f.diff==='string'?f.diff:'';
+    f.meals=strs(f.meals).filter(m=>MEALS.some(a=>a[0]===m));if(!f.meals.length)f.meals=['ld'];if(!['fv','carb','o'].includes(f.g))f.g='o'}
+  for(const d of Object.keys(s.days)){const c=/^\d{4}-\d\d-\d\d$/.test(d)?cleanDay(s.days[d]):null;if(c)s.days[d]=c;else delete s.days[d]}
+  for(const k of Object.keys(s.wk))if(!s.wk[k]||typeof s.wk[k]!=='object'||Array.isArray(s.wk[k]))delete s.wk[k];
+  s.kid=typeof s.kid==='string'?s.kid:'';s.pinReset=Number(s.pinReset)||0;
   s.pin=typeof s.pin==='string'?s.pin:'';
   s.snd=!!s.snd;s.talk=!!s.talk;s.lastBackup=Number(s.lastBackup)||0;
   s.paws=Number(s.paws)||0; return s;
 }
-let S=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return normalize(r)}catch(e){}return fresh()})();
+let S=(()=>{let raw=null;try{raw=localStorage.getItem(KEY);const r=JSON.parse(raw);if(r&&r.v===1)return normalize(r)}catch(e){}
+  /* saved data exists but could not be read: keep a copy aside before starting fresh, so it is never silently lost */
+  if(raw){try{localStorage.setItem(KEY+'-rescue',raw)}catch(e){}}
+  return fresh()})();
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 let weekStart=planWeek(), sheet=null, syncState='loading', docRef=null, saving=false, dirty=false, flushT=0, exportText='', exportKind='', parent=false, asleep=false, shopTab='animals', armed='', sel=null;
 const snooze=new Set();
@@ -665,7 +688,9 @@ const weekDays=()=>[0,1,2,3,4,5,6].map(i=>addDays(weekStart,i));
 const slotIds=(d,k)=>(peek(d).m[k]||[]).filter(food);
 const chainIn=(d,k)=>{const x=peek(d);return x.exat===k&&food(x.ex)?x.ex:null};
 const slotAll=(d,k)=>{const c=chainIn(d,k),a=slotIds(d,k);return c&&!a.includes(c)?a.concat(c):a};
-const hasChain=()=>S.foods.some(f=>f.kind==='explore');
+/* foods she can still pick. A removed food that is part of a past day's record is only hidden ("gone"), so history stays true. */
+const live=()=>S.foods.filter(f=>!f.gone);
+const hasChain=()=>live().some(f=>f.kind==='explore');
 /* times she tasted a chain food and marked it green: three of these and a grown-up can make it a green food */
 const goodTries=id=>tries(id).filter(d=>FAR.includes(S.days[d].log.step)&&['ok','yum'].includes(S.days[d].log.feel)).length;
 /* menu rules */
@@ -684,16 +709,27 @@ function dayIssues(d){
     if(!slotAll(d,k).length){out.push('Pick '+nm.toLowerCase());continue}
     if(MEALOF[k]==='s'){const n=snackNeeds(d,k);if(n.length)out.push(nm+' needs '+n.join(' and '))}
     else for(const id of ids){const c=clash(d,k,id);if(c)out.push(nm+': '+food(id).name+' repeats. '+c)}}
-  if(hasChain()&&!food(peek(d).ex))out.push('Pick a food chain food'); // no chain foods left: the day can still be finished
+  const cx=peek(d);
+  if(hasChain()&&!food(cx.ex))out.push('Pick a food chain food'); // no chain foods left: the day can still be finished
+  else if(food(cx.ex)&&!cx.exat)out.push('Pick a meal for the food chain food');
   return out;
 }
 const planned=d=>dayIssues(d).length===0;
 const wkOf=d=>S.wk[monday(d)]||{};
-function lockedMsg(d){if(wkOf(d).ok&&!parent){toast('This week is approved. Ask a grown-up to change it.');return true}return false}
+/* what she may not change by herself: days that are over, and weeks a grown-up approved */
+function lockedMsg(d){if(parent)return false;
+  if(d<today()){toast('That day is done. A grown-up can change it.');return true}
+  if(wkOf(d).ok){toast('This week is approved. Ask a grown-up to change it.');return true}return false}
 function descendants(id,seen=new Set()){for(const f of S.foods)if(f.cousinOf===id&&!seen.has(f.id)){seen.add(f.id);descendants(f.id,seen)}return seen}
 
 /* ---------- saving ---------- */
-function touch(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(flushT);flushT=setTimeout(flush,900);render()}
+function persist(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(flushT);flushT=setTimeout(flush,900)}
+function touch(){persist();render()}
+/* the app is often left open overnight: when the date has changed, redraw for the new day before anything else happens */
+let curDay=today();
+function dayCheck(){const t=today();if(t===curDay)return false;curDay=t;weekStart=planWeek();armed='';
+  if(sheet&&!['food','restore','pin','gate','buddy'].includes(sheet.type))shut();
+  render();return true}
 async function flush(){
   if(!docRef||saving||!dirty)return; saving=true; dirty=false;
   try{await docRef.set({v:1,state:JSON.parse(JSON.stringify(S))});syncState='on'}catch(e){syncState='local'}
@@ -751,7 +787,7 @@ function tellApproved(){if(parent||!S.onboarded)return;let hit=false;for(const w
 function whyPay(d,k){const x=day(d);x.ew=x.ew||{};if(!x.ew[k]){x.ew[k]=1;award(1,'Thanks for telling me more')}}
 function spend(id,price){
   if(S.owned.includes(id)||!price)return true;
-  if(S.paws<price){toast('You need '+(price-S.paws)+' more gems for that');return false}
+  if(S.paws<price){const n=price-S.paws;toast('You need '+n+' more gem'+(n>1?'s':'')+' for that');return false}
   S.paws-=price;S.owned.push(id);return true;
 }
 
@@ -868,7 +904,7 @@ function exploreCard(){
   if(!f)return hasChain()?`<section class="card explore"><h2>Today’s food chain</h2><p class="soft">A food chain food is a food you already like with one small thing changed.</p><p>Pick one for today. You decide how far to go with it.</p><div><button class="btn go" data-act="pickex" data-day="${t}">Pick a food chain food</button></div></section>`
     :`<section class="card explore"><h2>Today’s food chain</h2><p>There are no chain foods to try right now. Ask a grown-up to add new ones.</p></section>`;
   const par=food(f.cousinOf),log=x.log,worth=par?5:3,far=!!log&&FAR.includes(log.step);
-  let h=`<section class="card explore"><div class="row sp"><h2>Today’s food chain</h2>${lock?'':`<button class="btn sm ghost" data-act="pickex" data-day="${t}">Change</button>`}</div>
+  let h=`<section class="card explore"><div class="row sp"><h2>Today’s food chain</h2>${lock||(!parent&&log&&log.step!=='none')?'':`<button class="btn sm ghost" data-act="pickex" data-day="${t}">Change</button>`}</div>
   <div class="exfood"><div class="big">${esc(f.emoji)}</div><div><h3>${esc(f.name)}</h3><p class="soft">${par?'Next link after '+esc(par.name)+(f.diff?' · what’s different: '+esc(f.diff):''):esc(f.diff||'A new food to meet')}</p><p class="soft">${x.exat?'With '+SLOTNAME[x.exat].toLowerCase()+' · ':''}Any step earns ${worth} ${gem}</p></div></div>
   <p><b>${log?'How far did you go?':'How far did you go? Every step counts the same.'}</b></p><div class="steps">`;
   h+=STEPS.map(([k,l])=>`<button class="step ${log&&log.step===k?'on':''}" data-act="log" data-step="${k}">${l}</button>`).join('');
@@ -890,17 +926,18 @@ function viewToday(){
   ${yesterdayCard()}${notesCard(t)}
   <div class="row"><a class="btn" style="background:var(--sun)" href="#week" data-act="gonext">Plan my week</a><a class="btn" href="#buddy">Play with ${esc(petName())}</a></div></div></div>`;
 }
-function weekTitle(){const m=monday(today());return weekStart===m?'This week':weekStart===addDays(m,7)?'Next week':'Week of '+shortDate(weekStart)}
+function weekTitle(){const m=monday(today()),y=parse(weekStart).getFullYear();return weekStart===m?'This week':weekStart===addDays(m,7)?'Next week':'Week of '+shortDate(weekStart)+(y!==parse(today()).getFullYear()?', '+y:'')}
 const weekNav=tag=>`<div class="weeknav"><button class="btn sm" data-act="week" data-n="-1" aria-label="Previous week">‹ Back</button><${tag} style="text-align:center">${weekTitle()}<br><span class="soft">${shortDate(weekStart)} to ${shortDate(addDays(weekStart,6))}</span></${tag}><button class="btn sm" data-act="week" data-n="1" aria-label="Next week">Next ›</button></div>`;
 function approveBtn(){const w=S.wk[weekStart]||{};return w.ok?`<button class="btn sm" data-act="reopen">Reopen for changes</button>`:`<button class="btn go" data-act="approve">Approve this week</button>`}
 function viewWeek(){
   const ds=weekDays(),t=today(),w=S.wk[weekStart]||{},done=ds.filter(planned).length,lock=w.ok&&!parent;
+  const m0=monday(t),sendable=weekStart===m0||weekStart===addDays(m0,7); /* only this week and next week can be sent */
   let st;
   if(w.ok)st=`<h3>Approved ✓</h3><p class="soft">A grown-up said yes to this menu.${parent?'':' Ask a grown-up if something needs to change.'}</p>`;
   else if(w.sent)st=`<h3>Sent to a grown-up</h3><p class="soft">${done<7?'Some days need fixing before it can be approved.':'Waiting for a yes.'}</p>`;
-  else st=`<h3>${done} of 7 days ready</h3><p class="soft">Fill every day, then send your week to a grown-up for 25 gems.</p>`;
+  else st=`<h3>${done} of 7 days ready</h3><p class="soft">${sendable?'Fill every day, then send your week to a grown-up for 25 gems.':weekStart<m0?'This week is over.':'You can plan ahead here. Sending opens when it is next week.'}</p>`;
   /* once sent, a quiet button stays in the same spot so nothing below it jumps */
-  const btn=parent?approveBtn():(!w.sent&&!w.ok?`<button class="btn go" data-act="sendweek" ${done===7?'':'disabled'}>Send my week${w.paid?'':' · 25 gems'}</button>`:`<button class="btn" disabled>${w.ok?'Approved ✓':'Sent ✓'}</button>`);
+  const btn=parent?approveBtn():(!w.sent&&!w.ok?(sendable?`<button class="btn go" data-act="sendweek" ${done===7?'':'disabled'}>Send my week${w.paid?'':' · 25 gems'}</button>`:''):`<button class="btn" disabled>${w.ok?'Approved ✓':'Sent ✓'}</button>`);
   const status=d=>{const iss=dayIssues(d),todo=iss.filter(i=>i.startsWith('Pick ')),prob=iss.filter(i=>!i.startsWith('Pick '));
     if(!iss.length)return '<p class="ready">✓ This day is ready</p>';
     return (todo.length?`<p class="left">${todo.length} spot${todo.length>1?'s':''} left to pick</p>`:'')+(prob.length?`<ul class="need">${prob.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'')};
@@ -909,7 +946,7 @@ function viewWeek(){
   <details><summary><b>Menu rules</b></summary><ul class="plain soft"><li>Each snack has one fruit or veggie and one chip, carb or bar.</li><li>No food twice in one day across breakfast, lunch and dinner.</li><li>Breakfast, lunch and dinner can’t repeat a food from the same meal the day before.</li><li>Every day has one food chain food.</li></ul></details></section>
   <div class="days">${ds.map(d=>`<section class="card ${d===t?'today':''}"><div class="dayhead"><h2>${dayName(d)}</h2><span class="soft">${d===t?'Today · ':''}${shortDate(d)}</span></div>${slotsHTML(d,true,false)}
   ${status(d)}
-  ${lock?'':`<div>${surpriseBtn(d)}</div>`}</section>`).join('')}</div>`;
+  ${lock||(!parent&&d<t)?'':`<div>${surpriseBtn(d)}</div>`}</section>`).join('')}</div>`;
 }
 function stoneHTML(f,root){
   const n=tries(f.id).length,last=tries(f.id).slice(-1)[0],fe=last&&FEELS.find(x=>x[0]===S.days[last].log.feel);
@@ -920,9 +957,9 @@ function stoneHTML(f,root){
   <span class="stamps">${n?'Tried '+n+'×':''} ${fe?fe[1]:''}</span></button>${f.kind==='explore'&&ok?`<div class="gradbar">${parent?`<button class="btn sm leaf" data-act="grad" data-id="${f.id}">Add to her green foods</button>`:'<span class="soft">Ready to be a green food! Ask a grown-up.</span>'}</div>`:''}`;
 }
 function viewTrails(){
-  const kids=id=>S.foods.filter(f=>f.cousinOf===id);
-  const roots=S.foods.filter(f=>(!f.cousinOf||!food(f.cousinOf))&&kids(f.id).length);
-  const free=S.foods.filter(f=>f.kind==='explore'&&(!f.cousinOf||!food(f.cousinOf))&&!kids(f.id).length);
+  const kids=id=>live().filter(f=>f.cousinOf===id);
+  const roots=live().filter(f=>(!f.cousinOf||!food(f.cousinOf))&&kids(f.id).length);
+  const free=live().filter(f=>f.kind==='explore'&&(!f.cousinOf||!food(f.cousinOf))&&!kids(f.id).length);
   const walk=(f,seen)=>{let h='';for(const k of kids(f.id)){if(seen.has(k.id))continue;seen.add(k.id);h+='<div class="link"></div>'+stoneHTML(k,false)+walk(k,seen)}return h};
   let h=`<h1>Food chains</h1><p>Each chain starts at a green food you already like. Every link after it is the same food with one small thing changed. Trying a chain food is worth 5 ${gem} Tap any food to see how it’s going.</p>`;
   h+=roots.map(r=>`<section class="card"><h3>The ${esc(r.name)} chain</h3><div class="trail">${stoneHTML(r,true)}${walk(r,new Set([r.id]))}</div>
@@ -979,9 +1016,8 @@ function dayText(d){const x=peek(d);let out='\n'+dayName(d)+' '+shortDate(d)+'\n
   return out}
 const range={from:'',to:''};
 const hasData=d=>{const x=S.days[d];return !!(x&&x.m&&(SLOTS.some(([k])=>slotAll(d,k).length)||food(x.ex)||(x.notes||[]).length))};
-function rangeDays(){const all=Object.keys(S.days).filter(hasData).sort();
-  const f=range.from||all[0]||today(),t=range.to||(all.length&&all[all.length-1]>today()?all[all.length-1]:today());
-  const out=[];for(let d=f,i=0;d<=t&&i<800;d=addDays(d,1),i++)out.push(d);return out}
+/* the saved days inside the chosen dates (all of them when the dates are empty), however far apart the dates are */
+function rangeDays(){return Object.keys(S.days).filter(hasData).sort().filter(d=>(!range.from||d>=range.from)&&(!range.to||d<=range.to))}
 function reportText(){const ds=rangeDays().filter(hasData);
   let out='Buddy Bites report'+(S.kid?' · '+S.kid:'')+'\n'+(ds.length?shortDate(ds[0])+', '+parse(ds[0]).getFullYear()+' to '+shortDate(ds[ds.length-1])+', '+parse(ds[ds.length-1]).getFullYear():'')+'\nMenu, what she marked each meal, food chain tries and notes.\n';
   if(!ds.length)return out+'\nNothing is saved for these dates yet.\n';
@@ -1033,7 +1069,7 @@ function groceryText(){
   const cnt={b:{},ld:{},s:{},ex:{}};let total=0;
   for(const d of weekDays()){const x=peek(d);
     for(const [k] of SLOTS)for(const id of slotIds(d,k)){const n=food(id).name,g=cnt[MEALOF[k]];g[n]=(g[n]||0)+1;total++}
-    const f=food(x.ex);if(f){cnt.ex[f.name]=(cnt.ex[f.name]||0)+1;total++}}
+    const f=food(x.ex);if(f&&!SLOTS.some(([k])=>slotIds(d,k).includes(f.id))){cnt.ex[f.name]=(cnt.ex[f.name]||0)+1;total++}} /* not counted twice when it is also a normal food that day */
   let out='Grocery list\nWeek of '+shortDate(weekStart)+' to '+shortDate(addDays(weekStart,6))+'\n(×number = how many times it is on the menu)\n';
   for(const [k,l] of [['b','Breakfast'],['ld','Lunch and dinner'],['s','Snacks'],['ex','Food chain foods']]){
     const e=Object.entries(cnt[k]).sort((a,b)=>a[0].localeCompare(b[0]));if(e.length)out+='\n'+l+'\n'+e.map(([n,c])=>'  [ ] '+n+' ×'+c).join('\n')+'\n'}
@@ -1057,10 +1093,11 @@ function viewGrown(){
   const w=S.wk[weekStart]||{},ds=weekDays(),bad=ds.filter(d=>!planned(d));
   const box=k=>exportText&&exportKind===k?`<textarea readonly aria-label="Text to copy">${esc(exportText)}</textarea>`:'';
   const grp=(l,fs)=>fs.length?`<h3>${l}</h3><div class="pick">${fs.map(f=>`<button data-act="editfood" data-id="${f.id}"><span class="e">${esc(f.emoji)}</span>${esc(f.name)}</button>`).join('')}</div>`:'';
-  const safe=S.foods.filter(f=>f.kind==='safe'),chains=S.foods.filter(f=>f.kind==='explore');
+  const safe=live().filter(f=>f.kind==='safe'),chains=live().filter(f=>f.kind==='explore');
   const bd=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):-1,ps=patterns().filter(p=>p.r||p.y);
   const remind=(bd<0||bd>=14)&&Object.keys(S.days).length?`<div class="note parent"><span>${bd<0?'No backup has been saved yet.':'The last backup was '+bd+' days ago.'} Everything lives on this device only, so save a backup file in Settings at the bottom of this page.</span></div>`:'';
-  return `<h1>For grown-ups</h1>${remind}
+  const pr=S.pinReset?`<div class="note parent"><span>The grown-up PIN was reset with “Forgot PIN?” on ${new Date(S.pinReset).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}. If that wasn’t you, choose a new PIN in Settings.</span><button class="btn sm" data-act="pinseen">OK</button></div>`:'';
+  return `<h1>For grown-ups</h1>${pr}${remind}
   ${weekNav('h2')}
   <section class="card"><h2>Menu approval</h2><p>${w.ok?'<b>Approved.</b> The menu is locked for her. You can still edit any meal.':w.sent?'<b>She sent this week for approval.</b>':'She hasn’t sent this week yet.'} ${bad.length?bad.length+' day'+(bad.length>1?'s':'')+' still '+(bad.length>1?'have':'has')+' something to fix: '+bad.map(d=>dayName(d).slice(0,3)).join(', ')+'.':'All seven days follow the menu rules.'}</p>
   <details ${w.sent&&!w.ok?'open':''}><summary><b>This week’s menu at a glance</b></summary>${weekSummary()}</details>
@@ -1152,7 +1189,7 @@ function renderSheet(){
   if(sheet.type==='pick'){
     const k=sheet.slot,mt=MEALOF[k],cur=peek(sheet.day).m[k]||[];
     const fits=f=>f.meals.includes(mt)||cur.includes(f.id);
-    const safe=S.foods.filter(f=>f.kind==='safe'&&fits(f)),lk=S.foods.filter(f=>f.kind==='explore'&&liked(f.id)&&fits(f));
+    const safe=live().filter(f=>f.kind==='safe'&&fits(f)),lk=live().filter(f=>f.kind==='explore'&&liked(f.id)&&fits(f));
     const b=f=>{const on=cur.includes(f.id),c=on?'':clash(sheet.day,k,f.id);return `<button class="${on?'on':''} ${c?'dim':''}" data-act="toggle" data-id="${f.id}"><span class="e">${esc(f.emoji)}</span><span>${esc(f.name)}${c?`<small>${esc(c)}</small>`:''}</span></button>`};
     let body;
     if(mt==='s')body=`<p class="soft">A snack needs one fruit or veggie and one chip, carb or bar.</p>`+GROUPS.map(([g,l])=>{const fs=safe.filter(f=>f.g===g);
@@ -1163,7 +1200,7 @@ function renderSheet(){
     ${whyBox()}<div class="row sp">${parent?'<button class="btn sm" data-act="newfood" data-kind="safe">+ New food</button>':'<span></span>'}<button class="btn go" data-act="close">Done</button></div>`;
   }
   if(sheet.type==='pickex'){
-    const x=peek(sheet.day),cur=x.ex,list=S.foods.filter(f=>f.kind==='explore').sort((a,b)=>tries(a.id).length-tries(b.id).length);
+    const x=peek(sheet.day),cur=x.ex,list=live().filter(f=>f.kind==='explore').sort((a,b)=>tries(a.id).length-tries(b.id).length);
     h=`<h2>Food chain food for ${dayName(sheet.day)}</h2><p class="soft">Pick one. Each is a food you already like with one small thing changed.</p>
     ${list.map(f=>{const p=food(f.cousinOf);return `<button class="exopt ${cur===f.id?'on':''}" data-act="setex" data-id="${f.id}"><span class="e">${esc(f.emoji)}</span><span><b>${esc(f.name)}</b> <span class="stamps" style="display:inline-flex">${gem} ${p?5:3}</span><br><span class="soft">${p?'From '+esc(p.name):''}${p&&f.diff?' · ':''}${esc(f.diff)}</span></span></button>`}).join('')||'<p>There are no chain foods to try right now. Ask a grown-up to add new ones.</p>'}
     ${cur?`<p><b>Which meal will it go in?</b> <span class="soft">It moves into that meal on the menu.</span></p><div class="pick">${SLOTS.filter(([k])=>food(cur).meals.includes(MEALOF[k])||x.exat===k||parent).map(([k])=>`<button class="${x.exat===k?'on':''}" data-act="exat" data-k="${k}">${SLOTNAME[k]}</button>`).join('')}</div>`:''}
@@ -1185,7 +1222,7 @@ function renderSheet(){
     <div class="row" style="justify-content:center"><button class="btn" data-act="close">Not now</button><button class="btn go" data-act="buy">Get it</button></div>`;
   }
   if(sheet.type==='chain'){
-    const f=food(sheet.id),par=food(f.cousinOf),ts=tries(f.id).slice().reverse(),t=today(),x=peek(t),links=S.foods.filter(a=>a.cousinOf===f.id).length;
+    const f=food(sheet.id),par=food(f.cousinOf),ts=tries(f.id).slice().reverse(),t=today(),x=peek(t),links=live().filter(a=>a.cousinOf===f.id).length;
     const ex=f.kind==='explore',isToday=x.ex===f.id,locked=wkOf(t).ok&&!parent,busy=!!x.log&&!isToday;
     const about=ex?(par?'Next link after '+par.name+'. ':'')+(f.diff?'What’s different: '+f.diff+'.':''):(f.grad?'A new green food.':'A green food.')+(links?' '+links+' chain food'+(links>1?'s start':' starts')+' here.':'');
     h=`<h2>${esc(f.emoji)} ${esc(f.name)}</h2>${about?`<p class="soft">${esc(about)}</p>`:''}
@@ -1199,13 +1236,13 @@ function renderSheet(){
     h=`<h2>${parent?'Grown-up note':'My note'}</h2>
     ${parent?`<label class="f" for="nday">Day<select id="nday" data-f="day">${(ds.includes(d.day)?ds:[d.day].concat(ds)).map(x=>`<option value="${x}" ${x===d.day?'selected':''}>${dayName(x)} ${shortDate(x)}</option>`).join('')}</select></label>`:''}
     <label class="f" for="ntext">${parent?'Note':'What do you want to remember?'}<textarea id="ntext" data-f="text" maxlength="400">${esc(d.text)}</textarea></label>
-    <div class="row sp"><button class="btn sm" data-act="close">Cancel</button><button class="btn go" data-act="savenote">Save note</button></div>`;
+    <div class="row sp"><button class="btn sm" data-act="back">Cancel</button><button class="btn go" data-act="savenote">Save note</button></div>`;
   }
   if(sheet.type==='restore'){
     h=`<h2>Restore from a backup</h2><p>This replaces everything in the app with what is in the backup: menus, marks, notes, gems, animals and foods.</p>
     <label class="f" for="rfile">Choose the backup file<input id="rfile" type="file" accept=".json,application/json,text/plain" data-restore="1"></label>
-    <label class="f" for="rtext">Or paste the backup text<textarea id="rtext" data-f="text" style="font:500 13px ui-monospace,Menlo,monospace">${esc(sheet.draft.text.slice(0,3000))}</textarea></label>
-    <p class="soft" aria-live="polite" style="min-height:22px">${esc(sheet.err||(sheet.draft.text?'Backup loaded and ready.':''))}</p>
+    <label class="f" for="rtext">Or paste the backup text<textarea id="rtext" data-f="text" style="font:500 13px ui-monospace,Menlo,monospace">${esc(sheet.draft.text)}</textarea></label>
+    <p class="soft" aria-live="polite" style="min-height:22px">${esc(sheet.err||(!sheet.draft.text.trim()?'':readBackup(sheet.draft.text)?'Backup loaded and ready.':'That doesn’t look like a Buddy Bites backup.'))}</p>
     <div class="row sp"><button class="btn sm" data-act="close">Cancel</button><button class="btn go" data-act="dorestore">${sheet.arm?'Tap again to replace everything':'Restore'}</button></div>`;
   }
   if(sheet.type==='pin'){
@@ -1213,10 +1250,17 @@ function renderSheet(){
     h=`<h2 style="text-align:center">${m==='unlock'?'Grown-up PIN':d.first?'Type it once more':'Choose a 4-digit PIN'}</h2>
     <div class="dots4" aria-label="${d.pin.length} of 4 digits">${[0,1,2,3].map(i=>`<i class="${i<d.pin.length?'on':''}"></i>`).join('')}</div>
     <p class="soft" style="text-align:center;min-height:22px" aria-live="polite">${esc(sheet.err||'')}</p>
-    <div class="pad">${['1','2','3','4','5','6','7','8','9'].map(k=>`<button data-act="pinkey" data-k="${k}">${k}</button>`).join('')}<button data-act="close" style="font-size:15px">Cancel</button><button data-act="pinkey" data-k="0">0</button><button data-act="pinkey" data-k="x" aria-label="Delete">⌫</button></div>`;
+    <div class="pad">${['1','2','3','4','5','6','7','8','9'].map(k=>`<button data-act="pinkey" data-k="${k}">${k}</button>`).join('')}<button data-act="close" style="font-size:15px">Cancel</button><button data-act="pinkey" data-k="0">0</button><button data-act="pinkey" data-k="x" aria-label="Delete">⌫</button></div>
+    ${m==='unlock'?'<div class="row" style="justify-content:center"><button class="btn sm ghost" data-act="forgot">Forgot PIN?</button></div>':''}`;
+  }
+  if(sheet.type==='gate'){
+    h=`<h2>Forgot the PIN?</h2><p>For grown-ups: answer this to choose a new PIN. The Grown-ups page will then show that the PIN was reset, and when.</p>
+    <label class="f" for="gans">What is ${sheet.a} × ${sheet.b}?<input id="gans" data-f="ans" value="${esc(sheet.draft.ans)}" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <p class="soft" aria-live="polite" style="min-height:22px">${esc(sheet.err||'')}</p>
+    <div class="row sp"><button class="btn sm" data-act="back">Cancel</button><button class="btn go" data-act="gate">Continue</button></div>`;
   }
   if(sheet.type==='food'){
-    const d=sheet.draft,banned=sheet.id?descendants(sheet.id):new Set(),opts=S.foods.filter(f=>f.id!==sheet.id&&!banned.has(f.id));
+    const d=sheet.draft,banned=sheet.id?descendants(sheet.id):new Set(),opts=live().filter(f=>f.id!==sheet.id&&!banned.has(f.id));
     h=`<h2>${sheet.id?'Edit food':'New food'}</h2>
     <label class="f" for="fname">Name<input id="fname" data-f="name" value="${esc(d.name)}" maxlength="40" autocomplete="off" placeholder="What is it called?"></label>
     <div class="seg"><button class="${d.kind==='safe'?'on':''}" data-act="kind" data-kind="safe">Green food</button><button class="${d.kind==='explore'?'on':''}" data-act="kind" data-kind="explore">Food chain food</button></div>
@@ -1256,24 +1300,32 @@ function shut(){
       addNote(s.day,{who:'parent',slot:ex?'ex':s.slot,text:'Changed from '+nm(s.before)+' to '+nm(now)+(why?'. Why: '+why:'')});touch()}
     else if(parent&&why){addNote(s.day,{who:'parent',slot:ex?'ex':s.slot,text:why});touch()}
   }
-  if(s&&s.type==='why'){const r=(peek(s.day).rate||{})[s.slot],n=(s.draft.note||'').trim();if(r&&n!==(r.note||'')){r.note=n;if(n)whyPay(s.day,s.slot);touch()}}
+  if(s&&s.type==='why'){const r=(peek(s.day).rate||{})[s.slot],n=(s.draft.note||'').trim();if(r){const ch=n!==(r.note||'');r.note=n;if(n)whyPay(s.day,s.slot);if(ch||n)touch()}}
+  if(s&&s.type==='note'){const t=(s.draft.text||'').trim();if(t){addNote(s.draft.day,{who:parent?'parent':'kid',text:t});touch();toast('Note saved')}}
   renderSheet();
 }
 
 /* ---------- actions ---------- */
 const ACT={
-  pick(d){if(lockedMsg(d.day))return;sheet={type:'pick',day:d.day,slot:d.slot,before:slotIds(d.day,d.slot).join(),draft:{why:''}};renderSheet()},
-  pickex(d){if(lockedMsg(d.day))return;sheet={type:'pickex',day:d.day,before:peek(d.day).ex||'',draft:{why:''}};renderSheet()},
+  /* once she has marked a meal or explored the chain food, only a grown-up can change what it was, so the record stays true */
+  pick(d){if(lockedMsg(d.day))return;const r=(peek(d.day).rate||{})[d.slot];
+    if(!parent&&r&&r.c){toast('You already marked this meal. A grown-up can change it.');return}
+    sheet={type:'pick',day:d.day,slot:d.slot,before:slotIds(d.day,d.slot).join(),draft:{why:''}};renderSheet()},
+  pickex(d){if(lockedMsg(d.day))return;const l=peek(d.day).log;
+    if(!parent&&l&&l.step!=='none'){toast('You already explored this chain food. A grown-up can change it.');return}
+    sheet={type:'pickex',day:d.day,before:peek(d.day).ex||'',draft:{why:''}};renderSheet()},
   close(){shut()},
   back(){sheet=sheet.back||null;renderSheet()},
   toggle(d){const a=day(sheet.day).m[sheet.slot],i=a.indexOf(d.id),f=food(d.id);
     if(i>=0)a.splice(i,1);else{
       const c=clash(sheet.day,sheet.slot,d.id);if(c&&!parent){toast(c+'. Pick something different.');return}
-      if(a.length>=4){toast('Four is the most for one meal');return}a.push(d.id);
+      if(slotAll(sheet.day,sheet.slot).length>=4){toast('Four is the most for one meal');return}a.push(d.id);
       if(f&&f.kind==='explore'&&sheet.day>today()){const key=f.id+'|'+monday(sheet.day);if(!S.bw[key]){S.bw[key]=true;award(5,'Brave pick! '+f.name+' is on the menu')}}}
     checkPlan(sheet.day);touch();renderSheet()},
   setex(d){const x=day(sheet.day);if(x.ex!==(d.id||null)){x.ex=d.id||null;x.log=null;const f=food(x.ex);if(x.exat&&f&&!f.meals.includes(MEALOF[x.exat]))x.exat=null}checkPlan(sheet.day);touch();renderSheet()},
-  exat(d){const x=day(sheet.day);x.exat=x.exat===d.k?null:d.k;checkPlan(sheet.day);touch();renderSheet()},
+  exat(d){const x=day(sheet.day);
+    if(x.exat!==d.k&&slotIds(sheet.day,d.k).filter(i=>i!==x.ex).length>=4){toast('That meal is full. Pick another meal.');return}
+    x.exat=x.exat===d.k?null:d.k;checkPlan(sheet.day);touch();renderSheet()},
   surprise(d){if(lockedMsg(d.day))return;const x=day(d.day);let n=0;
     const rnd=a=>a[Math.floor(Math.random()*a.length)];
     if(planned(d.day)){ /* a full day: a second tap clears it and deals a new one, leaving alone anything she has already marked */
@@ -1281,13 +1333,13 @@ const ACT={
       armed='';const rated=k=>!!(x.rate&&x.rate[k]&&x.rate[k].c);
       for(const [k] of SLOTS)if(!rated(k))x.m[k]=[];
       if(!x.log&&!(x.exat&&rated(x.exat))){x.ex=null;x.exat=null}}
-    const pool=(k,g)=>S.foods.filter(f=>f.kind==='safe'&&f.meals.includes(MEALOF[k])&&(!g||f.g===g)&&!x.m[k].includes(f.id)&&!clash(d.day,k,f.id));
-    if(!food(x.ex)){const e=S.foods.filter(f=>f.kind==='explore');
+    const pool=(k,g)=>live().filter(f=>f.kind==='safe'&&f.meals.includes(MEALOF[k])&&(!g||f.g===g)&&!x.m[k].includes(f.id)&&!clash(d.day,k,f.id));
+    if(!food(x.ex)){const e=live().filter(f=>f.kind==='explore');
       if(e.length){const m=Math.min(...e.map(f=>tries(f.id).length));x.ex=rnd(e.filter(f=>tries(f.id).length===m)).id;x.log=null;x.exat=null;n++}}
     if(food(x.ex)&&!x.exat){const f=food(x.ex),o=SLOTS.map(a=>a[0]).filter(k=>f.meals.includes(MEALOF[k]));
       const free=o.filter(k=>!(x.m[k]||[]).filter(food).length);if(o.length){x.exat=rnd(free.length?free:o);n++}}
     for(const [k] of SLOTS){x.m[k]=(x.m[k]||[]).filter(food);
-      if(MEALOF[k]==='s'){for(const g of ['fv','carb'])if(!slotAll(d.day,k).map(food).some(f=>f.g===g)){const p=pool(k,g);if(p.length){x.m[k].push(rnd(p).id);n++}}}
+      if(MEALOF[k]==='s'){for(const g of ['fv','carb'])if(slotAll(d.day,k).length<4&&!slotAll(d.day,k).map(food).some(f=>f.g===g)){const p=pool(k,g);if(p.length){x.m[k].push(rnd(p).id);n++}}}
       else if(!x.m[k].length){const p=pool(k);if(p.length){x.m[k].push(rnd(p).id);n++}}} /* a meal holding only the chain food still gets a familiar food beside it */
     if(!n){toast(planned(d.day)?'This day is already full':'Nothing fits by itself. Tap a meal to fix it.');return}
     checkPlan(d.day);touch()},
@@ -1308,13 +1360,22 @@ const ACT={
   note(d){sheet={type:'note',draft:{day:d.day||today(),text:''}};renderSheet();setTimeout(()=>{const i=$('#ntext');i&&i.focus()},30)},
   savenote(){const dr=sheet.draft,t=dr.text.trim();if(!t){toast('Write something first');return}addNote(dr.day,{who:parent?'parent':'kid',text:t});sheet=null;touch();renderSheet();toast('Note saved')},
   delnote(d){if(!parent)return;const x=day(d.day);if(x.notes){x.notes.splice(Number(d.i),1);touch()}},
-  sendweek(){if(!weekDays().every(planned)){toast('Some days still need something');return}
+  sendweek(){const m0=monday(today());if(weekStart!==m0&&weekStart!==addDays(m0,7))return; /* gems only for this week or next week */
+    if(!weekDays().every(planned)){toast('Some days still need something');return}
     const w=S.wk[weekStart]=S.wk[weekStart]||{};w.sent=Date.now();if(!w.paid){w.paid=true;award(25,'Week planned and sent!',true)}else cheer('Week sent!');touch()},
-  approve(){if(!parent)return;const w=S.wk[weekStart]=S.wk[weekStart]||{};w.ok=Date.now();w.told=false;if(!w.sent)w.sent=w.ok;touch();toast('Week approved')},
+  approve(){if(!parent)return;const w=S.wk[weekStart]=S.wk[weekStart]||{};w.ok=Date.now();w.told=false;if(!w.sent)w.sent=w.ok;
+    if(!w.paid&&weekDays().every(planned)){w.paid=true;S.paws+=25} /* approved before she sent it: she still gets her planning gems */
+    touch();toast('Week approved')},
   reopen(){if(!parent)return;const w=S.wk[weekStart];if(w){w.ok=null;w.sent=null}touch();toast('Week reopened')},
   gonext(){weekStart=planWeek();if(route()==='week'){render();window.scrollTo(0,0)}else location.hash='week'},
   unlock(){sheet={type:'pin',mode:S.pin?'unlock':'set',draft:{pin:'',first:''}};renderSheet()},
   changepin(){if(!parent)return;sheet={type:'pin',mode:'set',draft:{pin:'',first:''}};renderSheet()},
+  /* forgot the PIN: a sum a grown-up can do opens "choose a new PIN", and the reset is shown on the Grown-ups page */
+  forgot(){sheet={type:'gate',a:12+Math.floor(Math.random()*8),b:6+Math.floor(Math.random()*4),draft:{ans:''}};renderSheet();setTimeout(()=>{const i=$('#gans');i&&i.focus()},30)},
+  gate(){const v=(sheet.draft.ans||'').trim();
+    if(v&&Number(v)===sheet.a*sheet.b){sheet={type:'pin',mode:'set',reset:true,draft:{pin:'',first:''}};renderSheet();return}
+    ACT.forgot();sheet.err='Not quite. Here is a new one.';renderSheet()},
+  pinseen(){if(!parent)return;S.pinReset=0;touch()},
   pinkey(d){const dr=sheet.draft;sheet.err='';
     if(d.k==='x'){dr.pin=dr.pin.slice(0,-1);renderSheet();return}
     dr.pin+=d.k;if(dr.pin.length<4){renderSheet();return}
@@ -1323,7 +1384,7 @@ const ACT={
       else{dr.pin='';sheet.err='That PIN didn’t match. Try again.';renderSheet()}
       return}
     if(!dr.first){dr.first=dr.pin;dr.pin='';renderSheet();return}
-    if(dr.first===dr.pin){S.pin=dr.pin;parent=true;idle();sheet=null;touch();renderSheet();toast('PIN saved. Grown-up mode is on')}
+    if(dr.first===dr.pin){S.pin=dr.pin;if(sheet.reset)S.pinReset=Date.now();parent=true;idle();sheet=null;touch();renderSheet();toast('PIN saved. Grown-up mode is on')}
     else{dr.first='';dr.pin='';sheet.err='Those didn’t match. Start again.';renderSheet()}},
   lock(){lockNow()},
   gems(d){if(!parent)return;S.paws=Math.max(0,S.paws+Number(d.n));touch()},
@@ -1331,7 +1392,8 @@ const ACT={
     x.log=Object.assign({},prev,{step:d.step,at:Date.now()});
     if(!FAR.includes(d.step)){x.log.c=null;x.log.feel=null} /* the colour only belongs to a real taste */
     if(d.step==='none'){if(!x.rl&&!x.rn){x.rn=true;award(1,'Thanks for checking in')}}
-    else if(!x.rl){x.rl=true;food(f.cousinOf)?award(5,'You tried a food chain food!'):award(3,'You tried a new food!')}
+    else if(!x.rl){x.rl=true;const w=(food(f.cousinOf)?5:3)-(x.rn?1:0); /* a "Not today" gem already paid counts toward it */
+      award(w,food(f.cousinOf)?'You tried a food chain food!':'You tried a new food!')}
     touch()},
   /* marking a tasted chain food. Green no longer makes it a green food by itself: three greens, then a grown-up says yes (grad). */
   exrate(d){const x=day(today()),f=food(x.ex);if(!x.log||!FAR.includes(x.log.step)||!f||!CNAME[d.c])return;x.log.c=d.c;x.log.feel={g:'yum',y:'unsure',r:'no'}[d.c];
@@ -1345,11 +1407,13 @@ const ACT={
   kind(d){sheet.draft.kind=d.kind;renderSheet()},
   emoji(d){sheet.draft.emoji=d.e;renderSheet()},
   savefood(){const d=sheet.draft,name=d.name.trim();if(!name){toast('Give it a name first');return}
+    if(live().some(f=>f.id!==sheet.id&&f.name.trim().toLowerCase()===name.toLowerCase())){toast('There is already a food with that name');return}
     if(!d.meals.length){toast('Pick at least one meal it is for');return}
     let f=sheet.id&&food(sheet.id);if(!f){f={id:uid()};S.foods.push(f)}
     Object.assign(f,{name,emoji:d.emoji,kind:d.kind,cousinOf:d.kind==='explore'&&food(d.cousinOf)?d.cousinOf:(f.grad?f.cousinOf||null:null),diff:d.kind==='explore'?d.diff.trim():(f.diff||''),meals:d.meals.slice(),g:d.meals.includes('s')?d.g:'o'});
     delete f.ex;sheet=sheet.back||null;touch();renderSheet()},
-  delfood(){if(!sheet.arm){sheet.arm=true;renderSheet();return}removeFood(sheet.id);sheet=sheet.back||null;touch();renderSheet()},
+  delfood(){if(!sheet.arm){sheet.arm=true;renderSheet();return}const n=removeFood(sheet.id);sheet=sheet.back||null;touch();renderSheet();
+    toast(n?'Removed. It was taken off '+n+' upcoming day'+(n>1?'s':'')+', so check the menu.':'Food removed')},
 
   shoptab(d){shopTab=d.id;render()},
   animal(d){const sp=d.s;if(!SPECIES.includes(sp))return;
@@ -1366,7 +1430,7 @@ const ACT={
     p.wearing=p.wearing.filter(id=>id!==w.id&&WEAR.find(x=>x.id===id).z!==w.z);if(!on)p.wearing.push(w.id);touch()},
   scene(d){const x=SCENES.find(a=>a.id===d.id);if(!x||wantBuy('scene',x.id,x.p))return;S.scene=x.id;touch()},
   buy(){const s=sheet;if(!s||s.type!=='buy')return;sheet=null;renderSheet();if(!spend(s.id,s.price))return;
-    ACT[s.kind]({id:s.id});toast('It’s yours!');confetti(20);tone('buy')},
+    toast('It’s yours!');ACT[s.kind]({id:s.id});confetti(20);tone('buy')},
   item(d){const i=ITEMS.find(a=>a.id===d.id);if(!i||wantBuy('item',i.id,i.p))return;
     if(S.placed.includes(i.id)){S.placed=S.placed.filter(x=>x!==i.id);delete S.place[i.id];if(sel===i.id)sel=null}
     else{if(S.placed.length>=14){toast('That is a full room! Put something away first.');touch();return}
@@ -1407,14 +1471,29 @@ const ACT={
   backup(){if(!parent)return;saveFile('buddy-bites-backup-'+today()+'.json',JSON.stringify({app:'buddy-bites',saved:new Date().toISOString(),state:S}),'application/json','backup')
     .then(ok=>{if(ok){S.lastBackup=Date.now();touch()}})},
   restore(){if(!parent)return;sheet={type:'restore',draft:{text:''}};renderSheet()},
-  dorestore(){if(!parent)return;let r=null;try{r=JSON.parse(sheet.draft.text)}catch(e){}
-    const st=r&&(r.state||r);if(!st||st.v!==1||!Array.isArray(st.foods)||typeof st.days!=='object'){sheet.err='That doesn’t look like a Buddy Bites backup.';sheet.arm=false;renderSheet();return}
+  dorestore(){if(!parent)return;const st=readBackup(sheet.draft.text);
+    if(!st){sheet.err='That doesn’t look like a Buddy Bites backup.';sheet.arm=false;renderSheet();return}
+    if(st.fv!==2){sheet.err='That backup is from an older version of Buddy Bites, so it can’t be restored here. Nothing was changed.';sheet.arm=false;renderSheet();return}
     if(!sheet.arm){sheet.arm=true;sheet.err='';renderSheet();return}
     S=normalize(JSON.parse(JSON.stringify(st)));sheet=null;exportText='';weekStart=planWeek();touch();renderSheet();toast('Backup restored')},
   reset(){if(!parent)return;if(armed!=='reset'){armed='reset';render();return}armed='';S=fresh();parent=false;exportText='';weekStart=planWeek();asleep=false;snooze.clear();sel=null;touch();openFirst()}
 };
-function removeFood(id){S.foods=S.foods.filter(f=>f.id!==id);for(const f of S.foods)if(f.cousinOf===id)f.cousinOf=null;
-  for(const x of Object.values(S.days)){if(!x.m)continue;for(const [k] of SLOTS)x.m[k]=(x.m[k]||[]).filter(i=>i!==id);if(x.ex===id){x.ex=null;x.log=null}}}
+/* Removing a food never rewrites what already happened. It comes off today's and future menus (unless that meal is
+   already marked), and if any past or marked day used it, the food is only hidden so reports still show it.
+   Returns how many upcoming days it was taken off. */
+function removeFood(id){const t=today(),f=food(id);if(!f)return 0;let used=false,n=0;
+  for(const o of S.foods)if(o.cousinOf===id)o.cousinOf=null;
+  for(const [d,x] of Object.entries(S.days)){if(!x.m)continue;let hit=false;
+    for(const [k] of SLOTS){if(!(x.m[k]||[]).includes(id))continue;
+      if(d<t||(x.rate&&x.rate[k]&&x.rate[k].c))used=true;else{x.m[k]=x.m[k].filter(i=>i!==id);hit=true}}
+    if(x.ex===id){if(d<t||x.log)used=true;else{x.ex=null;x.exat=null;hit=true}}
+    if(hit){n++;addNote(d,{who:'parent',text:f.name+' was removed from her foods, so it came off this day’s menu.'})}}
+  if(used)f.gone=true;else S.foods=S.foods.filter(o=>o.id!==id);
+  return n}
+/* the saved state inside a backup file, or null when the text is not a Buddy Bites backup */
+function readBackup(t){let r=null;try{r=JSON.parse(t)}catch(e){return null}
+  const st=r&&typeof r==='object'?(r.state||r):null;
+  return st&&typeof st==='object'&&st.v===1&&Array.isArray(st.foods)&&st.days&&typeof st.days==='object'&&!Array.isArray(st.days)?st:null}
 function openFirst(){sheet={type:'buddy',mode:'first',draft:{species:'cat',color:DEFCOL.cat,name:'',kid:'',snd:false}};renderSheet()}
 /* ask before spending: returns true when it has taken over (a confirm sheet, or a "not enough gems" message) */
 function wantBuy(kind,id,price){if(S.owned.includes(id)||!price)return false;
@@ -1428,6 +1507,8 @@ function lockNow(){if(!parent)return;
 function idle(){clearTimeout(idleT);if(parent)idleT=setTimeout(lockNow,180000)}
 
 document.addEventListener('click',e=>{
+  /* the app was left open overnight: show the new day first, so a tap never lands on yesterday's screen */
+  if(dayCheck()){toast('It’s a new day! Have another look.');return}
   const hs=e.target.closest('[data-hot]');if(hs&&hs.closest('.stage.big')){poke(hs);return}
   const t=e.target.closest('[data-act]');
   if(!t){if(e.target.dataset&&e.target.dataset.scrim&&sheet&&!(sheet.type==='buddy'&&sheet.mode==='first')){if(sheet.type==='food'){sheet=sheet.back||null;renderSheet()}else shut()}return}
@@ -1476,18 +1557,22 @@ document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.thing,.actor'))e.preventDefault()});
 document.addEventListener('input',e=>{const rk=e.target.dataset&&e.target.dataset.r;if(rk){range[rk]=e.target.value;if(exportText){exportText='';render()}return}
   if(e.target.dataset&&e.target.dataset.f==='text'&&sheet&&sheet.type==='restore'){sheet.draft.text=e.target.value;sheet.arm=false;return}
-  const k=e.target.dataset&&e.target.dataset.f;if(k&&sheet&&sheet.draft)sheet.draft[k]=e.target.value});
+  const k=e.target.dataset&&e.target.dataset.f;if(k&&sheet&&sheet.draft){sheet.draft[k]=e.target.value;
+    /* what she types about a meal is kept as she types, so it survives the app being closed */
+    if(k==='note'&&sheet.type==='why'){const r=(peek(sheet.day).rate||{})[sheet.slot];if(r){r.note=e.target.value.trim();persist()}}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!(sheet.type==='buddy'&&sheet.mode==='first'))shut()});
 document.addEventListener('pointerdown',()=>{wake();idle()},true);
 document.addEventListener('keydown',idle,true);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hidAt=Date.now();return}
   if(parent&&hidAt&&Date.now()-hidAt>20000)lockNow();
-  hidAt=0;tellApproved()});
+  hidAt=0;dayCheck();tellApproved()});
+window.addEventListener('focus',dayCheck);window.addEventListener('pageshow',dayCheck);
+setInterval(()=>{if(!document.hidden&&!drag)dayCheck()},60000);
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.r){render();return} /* report dates changed: refresh Patterns */
   if(!(e.target.dataset&&e.target.dataset.restore)||!sheet||sheet.type!=='restore')return;
   const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{if(sheet&&sheet.type==='restore'){sheet.draft.text=t;sheet.arm=false;sheet.err='';renderSheet()}})});
-window.addEventListener('hashchange',()=>{armed='';sel=null;render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{armed='';sel=null;if(sheet&&!(sheet.type==='buddy'&&sheet.mode==='first'))shut();render();window.scrollTo(0,0)});
 
 render();
 if(!S.onboarded)openFirst();else tellApproved();
