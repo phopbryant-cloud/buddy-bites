@@ -22,41 +22,50 @@
 :root{
   color-scheme: light;
   --paper:#dff3ea; --card:#ffffff; --ink:#1f3347; --ink-soft:#586b7d;
-  --coral:#ff6b5e; --sun:#ffc93c; --leaf:#2fa27a; --sky:#c4e6f6; --mist:#eef7f3;
+  --coral:#ff6b5e; --coral-d:#cf4032; --sun:#ffc93c; --leaf:#2fa27a; --leaf-d:#1f7a5a; --sky:#c4e6f6; --mist:#eef7f3;
   --display:"Grandstander","Comic Sans MS","Trebuchet MS",sans-serif;
   --body:"Nunito","Segoe UI",system-ui,sans-serif;
   --r:18px; --edge:2.5px solid var(--ink); --drop:0 4px 0 var(--ink);
 }
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.45 var(--body);
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.45 var(--body);-webkit-user-select:none;user-select:none;
   background-image:radial-gradient(rgba(31,51,71,.07) 1.5px,transparent 1.6px);background-size:22px 22px;
   padding:0 16px 104px}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:30px} h2{font-size:22px} h3{font-size:18px}
 p{margin:0}
 button,input,select{font:inherit;color:inherit}
+button,a,.slot{touch-action:manipulation}
+input,textarea,select{-webkit-user-select:text;user-select:text}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-top:16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:6;background:var(--paper);margin:0 -16px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+.topr{display:flex;align-items:center;gap:10px}
+.sndb{width:44px;height:44px;border-radius:50%;border:var(--edge);background:#fff;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 var(--ink)}
+.sndb svg{width:24px;height:24px}
+.gems.bump{animation:gbump .45s ease}
+@keyframes gbump{40%{transform:scale(1.25)}}
 .brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em}
-.brand b{color:var(--coral)}
+.brand b{color:var(--coral-d)}
 .gems{display:inline-flex;align-items:center;gap:6px;background:#fff;border:var(--edge);border-radius:999px;
   padding:4px 14px 4px 10px;font:800 18px var(--display);box-shadow:0 3px 0 var(--ink);font-variant-numeric:tabular-nums}
 .gemi{width:22px;height:22px;flex:none;vertical-align:-5px}
 .card{background:var(--card);border:var(--edge);border-radius:var(--r);box-shadow:var(--drop);padding:16px;display:flex;flex-direction:column;gap:12px}
 .soft{color:var(--ink-soft);font-size:15px}
 .tag{display:inline-block;font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--mist);border:1.5px solid var(--ink)}
-.tag.c{background:var(--coral);color:#fff} .tag.s{background:var(--sun)} .tag.l{background:var(--leaf);color:#fff}
+.tag.c{background:var(--coral-d);color:#fff} .tag.s{background:var(--sun)} .tag.l{background:var(--leaf-d);color:#fff}
 
 /* buddy stage */
 .stage{position:relative;border:var(--edge);border-radius:var(--r);box-shadow:var(--drop);overflow:hidden;
   display:grid;grid-template-columns:150px 1fr;align-items:end;gap:6px;padding:14px 14px 0;min-height:176px}
-.stage{background:#bfe6f7}
+.stage{background:#bfe6f7;isolation:isolate}
 .stage.big{display:block;aspect-ratio:5/4;min-height:0;padding:0;container-type:inline-size;touch-action:pan-y}
 
-.stage>.pet,.bubble{position:relative;z-index:1}
+.petb,.bubble{position:relative;z-index:1}
+.petb{background:none;border:0;padding:0;width:150px;line-height:0;display:block}
+.petb .pet{width:100%}
 .scn{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hot{transform-box:fill-box;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent;outline:none}
 .stage.big .hot{cursor:pointer}
@@ -95,7 +104,7 @@ button{cursor:pointer}
 @keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-3deg)}65%{transform:translateY(-6px) rotate(3deg)}}
 @keyframes munch{0%,100%{transform:scale(1)}25%,65%{transform:scale(1.04,.96)}45%,85%{transform:scale(.97,1.03)}}
 .bubble{align-self:center;margin-bottom:14px;background:#fff;border:var(--edge);border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:700;z-index:3}
-.bubble small{display:block;font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.bubble small{display:block;font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--coral-d)}
 .thing{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab;border-radius:12px}
 .thing .ic,.actor .pet{width:100%;display:block;pointer-events:none}
 .ic{display:block}
@@ -126,11 +135,9 @@ button{cursor:pointer}
 .fx span .ic{width:100%}
 .fx-food{left:35%;width:30%;bottom:-8%;animation:eat 1s ease-in forwards}
 .fx-up{width:20%;bottom:60%;animation:up 1.1s ease-out both}
-.fx-drop{width:16%;top:-12%;animation:drop .9s ease-in both}
 .fx-bub{width:22%;animation:bub 1.5s ease-out both}
 @keyframes eat{from{bottom:-8%;transform:scale(1)}80%{opacity:1}to{bottom:44%;transform:scale(.25);opacity:0}}
 @keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
-@keyframes drop{0%{top:-12%;opacity:1}100%{top:46%;opacity:0}}
 @keyframes bub{0%{transform:translateY(10px) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-46px) scale(1.2);opacity:0}}
 
 /* day card + slots */
@@ -147,7 +154,8 @@ button{cursor:pointer}
 .slot-f{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .slot .add{color:var(--ink-soft);font-weight:700}
 .slot.ex{background:#fff1ef;border-style:dashed;border-color:var(--coral)}
-.slot.ex .slot-l{color:var(--coral)}
+.slot.ex .slot-l{color:var(--coral-d)}
+.slot.flat{cursor:default}
 .ate{border:2px solid var(--ink);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 11px var(--body);letter-spacing:.04em;text-transform:uppercase;gap:1px;padding:2px}
 .ate i{font-style:normal;font-size:20px;line-height:1;height:22px}
 .ate.on{background:var(--leaf);color:#fff}
@@ -155,16 +163,16 @@ button{cursor:pointer}
 .chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px 2px 6px;font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row.sp{justify-content:space-between}
-.btn{border:var(--edge);border-radius:14px;background:#fff;padding:9px 16px;font:800 16px var(--display);box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn{border:var(--edge);border-radius:14px;background:#fff;padding:9px 16px;font:800 16px var(--display);box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .btn:active{transform:translateY(3px);box-shadow:none}
-.btn.go{background:var(--coral);color:#fff} .btn.sun{background:var(--sun)} .btn.leaf{background:var(--leaf);color:#fff}
-.btn.sm{padding:5px 12px;font-size:14px;border-radius:12px}
+.btn.go{background:var(--coral-d);color:#fff} .btn.sun{background:var(--sun)} .btn.leaf{background:var(--leaf-d);color:#fff}
+.btn.sm{padding:5px 14px;font-size:15px;border-radius:12px}
 .btn.ghost{box-shadow:none;border-width:2px;background:transparent}
-.playrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.playrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .playrow .btn{justify-content:center;padding:9px 4px;flex-direction:column;gap:2px;font-size:14px}
 .playrow .btn .ic{width:30px;height:30px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills button{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:5px 14px;font:800 15px var(--display)}
+.pills button{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:5px 16px;min-height:44px;font:800 15px var(--display)}
 .pills button.on{background:var(--sun);box-shadow:0 3px 0 var(--ink)}
 
 /* explore card */
@@ -199,9 +207,6 @@ button{cursor:pointer}
 .item .ic{width:64px;height:64px;align-self:center}
 .item .pet{width:84px;align-self:center}
 .item.locked .pet{opacity:.55}
-.badge{border:2px solid var(--ink);border-radius:14px;padding:10px;background:var(--mist);opacity:.55}
-.badge.on{opacity:1;background:#d6f2e4}
-.badge b{font-family:var(--display);display:block}
 
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:var(--edge);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -209,10 +214,14 @@ button{cursor:pointer}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;font:800 12px var(--body);color:var(--ink);text-decoration:none;border:2px solid transparent}
 .tabs a svg{width:26px;height:26px}
 .tabs a[aria-current="page"]{background:var(--sun);border-color:var(--ink)}
+.tabs a{position:relative}
+.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);width:13px;height:13px;border-radius:50%;background:var(--coral-d);border:2px solid #fff}
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(31,51,71,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--paper);border:var(--edge);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:600px;max-height:88%;overflow:auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.sheet{background:var(--paper);border:var(--edge);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:600px;max-height:88%;overflow:auto;overscroll-behavior:contain;padding:18px 16px 24px;display:flex;flex-direction:column;gap:14px}
+/* the buttons at the bottom of a tall sheet stay in view while the rest scrolls */
+.sheet>.row:last-child{position:sticky;bottom:-24px;z-index:2;margin:0 -16px -24px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:2px solid rgba(31,51,71,.12)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px 7px 9px;font-weight:800;overflow-wrap:anywhere;text-align:left}
 .pick button.on{background:var(--sun);box-shadow:0 3px 0 var(--ink)}
@@ -221,8 +230,8 @@ button{cursor:pointer}
 .exopt.on{background:var(--sun)} .exopt .e{font-size:30px}
 label.f{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px}
 .f input,.f select{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;font-weight:700;font-size:17px;width:100%}
-.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
-.emo button{font-size:24px;line-height:1;height:42px;border:2px solid transparent;border-radius:10px;background:#fff}
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.emo button{font-size:24px;line-height:1;height:44px;border:2px solid transparent;border-radius:10px;background:#fff}
 .emo button.on{border-color:var(--ink);background:var(--sun)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg button{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:9px;font-weight:800}
@@ -232,20 +241,25 @@ label.f{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14p
 .species button.on{background:var(--sun);box-shadow:0 3px 0 var(--ink)}
 .species svg{width:100%;display:block}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
-.swatches button{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink)}
+.swatches button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink)}
 .swatches button.on{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font:800 16px var(--display);z-index:20;max-width:calc(100% - 32px);text-align:center;animation:pop .3s ease}
 @keyframes pop{from{transform:translate(-50%,-14px);opacity:0}}
 ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 textarea{width:100%;min-height:160px;border:2px solid var(--ink);border-radius:12px;padding:10px;font:500 14px/1.4 ui-monospace,Menlo,monospace;background:#fff;color:var(--ink)}
-@media (max-width:420px){ .stage{grid-template-columns:118px 1fr} .stage>.pet{width:118px} h1{font-size:26px} .slot{grid-template-columns:78px 1fr} }
+@media (max-width:420px){ .stage{grid-template-columns:118px 1fr} .petb{width:118px} h1{font-size:26px} .slot{grid-template-columns:78px 1fr} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 .mealrow{grid-template-columns:1fr auto;align-items:center}
-.lights{display:flex;gap:6px}
-.light{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);padding:0;opacity:.38;font:800 18px var(--display);color:var(--ink);display:grid;place-items:center}
-.light.g{background:#5cc46a}.light.y{background:#ffd23f}.light.r{background:#f2545b}
-.light.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--ink)}
-.light[disabled]{opacity:.14;cursor:default}
+.lights{display:flex;gap:10px}
+/* each light has its own face, so it never relies on colour alone */
+.light{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ink);padding:0;display:grid;place-items:center;position:relative;transition:transform .12s}
+.light svg{width:30px;height:30px}
+.light.g{background:#d3f0d7}.light.y{background:#fff1bd}.light.r{background:#fbd3d5}
+.light.g.on{background:#5cc46a}.light.y.on{background:#ffd23f}.light.r.on{background:#f2545b}
+.light.on{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--ink);transform:scale(1.06)}
+.light.on::after{content:"✓";position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:800 13px/20px var(--body);text-align:center}
+.light[disabled]{opacity:.3;cursor:default}
+@media (max-width:520px){ .mealrow{grid-template-columns:1fr} .mealrow .lights{justify-content:flex-end} }
 .btn[disabled]{opacity:.45;cursor:default}
 .pick button small{display:block;font:700 12px var(--body);color:var(--ink-soft)}
 .pick button.dim{opacity:.55;border-style:dashed}
@@ -256,17 +270,40 @@ textarea{width:100%;min-height:160px;border:2px solid var(--ink);border-radius:1
 .dots4 i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink)}
 .dots4 i.on{background:var(--ink)}
 .pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:14px;padding:8px 8px 8px 14px;font-weight:800}
-.need{margin:0;padding-left:20px;color:#a8322a;font-weight:700;font-size:14px}
-.ready{color:var(--leaf);font-weight:800;margin:0;font-size:15px}
+.need{margin:0;padding-left:20px;color:var(--ink);font-weight:700;font-size:14px}
+.left{margin:0;color:var(--ink-soft);font-weight:700;font-size:14px}
+.ready{color:var(--leaf-d);font-weight:800;margin:0;font-size:15px}
 .note{background:var(--mist);border-radius:12px;padding:8px 10px;border-left:5px solid var(--sun);display:flex;gap:8px;justify-content:space-between;align-items:flex-start;overflow-wrap:anywhere}
 .note.parent{border-left-color:var(--ink)}
-.note button{border:0;background:none;font-weight:800;color:var(--ink-soft);padding:0 4px}
+.note button{border:0;background:none;font-weight:800;color:var(--ink-soft);padding:0 4px;min-width:44px;min-height:44px}
 .sheet textarea{font:600 17px/1.4 var(--body);min-height:110px}
 .card.plan{background:#fff6d6}
-.whyline{font-size:14px;color:var(--ink-soft);font-weight:700;margin:-2px 0 2px 4px}
+.whyline{font-size:14px;color:var(--ink-soft);font-weight:700;margin:-2px 0 2px 4px;min-height:20px}
 .chip.chain{border:2px dashed var(--coral);background:#fff1ef}
 .lightcap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* pressed feedback for everything tappable */
+.slot:active,.pills button:active,.light:active,.pick button:active,.step:active,.item:active,.tchip:active,.exopt:active,.stone:active,.seg button:active,.species button:active,.sndb:active{transform:scale(.97)}
+/* celebrations */
+.cf{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.cf i{position:absolute;top:-18px;width:10px;height:14px;border-radius:3px;animation:cff linear forwards}
+@keyframes cff{to{top:106%;transform:rotate(560deg)}}
+.fly{position:fixed;left:0;top:0;z-index:30;pointer-events:none}
+.fly .gemi{width:26px;height:26px}
+.buyp{width:150px;align-self:center}
+.buyp .ic,.buyp .pet{width:100%}
+.buyp .sw{width:100%;aspect-ratio:5/3;border:2px solid var(--ink);border-radius:10px;display:block}
+.sum{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+/* layout columns: stacked in portrait, side by side on a landscape tablet */
+.two,.col,.bud,.budL,.budR{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (orientation:landscape) and (min-width:900px){
+  .app{max-width:1180px}
+  .v-trails,.v-grownups{max-width:760px;width:100%;margin:0 auto}
+  .two{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .bud{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+  .budL{position:sticky;top:calc(68px + env(safe-area-inset-top,0px))}
+  .budL .stage.big{width:min(100%,calc((100vh - 300px)*1.25));margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -278,7 +315,8 @@ textarea{width:100%;min-height:160px;border:2px solid var(--ink);border-radius:1
 <div class="app">
   <div class="top">
     <div class="brand">Buddy <b>Bites</b></div>
-    <div class="gems" title="Rainbow heart gems"><svg class="gemi"><use href="#gem"/></svg><span id="gemcount">0</span></div>
+    <div class="topr"><button class="sndb" id="sndb" data-act="snd" aria-label="Sounds"></button>
+    <div class="gems" title="Rainbow heart gems"><svg class="gemi"><use href="#gem"/></svg><span id="gemcount">0</span></div></div>
   </div>
   <main id="view" style="display:flex;flex-direction:column;gap:18px"></main>
 </div>
@@ -311,6 +349,11 @@ const WEAR=[{id:'bow',n:'Bow tie',p:6,z:'neck'},{id:'scarf',n:'Cozy scarf',p:8,z
   {id:'santa',n:'Santa hat',p:15,z:'head'},{id:'antlers',n:'Reindeer antlers',p:15,z:'head'},{id:'wizard',n:'Wizard hat',p:18,z:'head'},{id:'crown',n:'Gold crown',p:25,z:'head'},
   {id:'tutu',n:'Tutu',p:14,z:'body'},{id:'cape',n:'Hero cape',p:16,z:'back'}];
 const INK='#1f3347';
+const CNAME={g:'green',y:'yellow',r:'red'};
+const FAR=['bite','ate']; /* chain steps where she actually tasted it */
+/* each light has its own mouth so green, yellow and red never rely on colour alone */
+const MOUTH={g:'M9 16q6 6 12 0',y:'M9.5 18.500h11',r:'M9 20.500q6 -6 12 0'};
+const lightBtn=(c,on,attrs,label,dis)=>`<button class="light ${c} ${on?'on':''}" ${attrs} aria-pressed="${!!on}" aria-label="${label}" ${dis?'disabled':''}><svg viewBox="0 0 30 30" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="1.7" fill="${INK}" stroke="none"/><circle cx="19.500" cy="10.500" r="1.7" fill="${INK}" stroke="none"/><path d="${MOUTH[c]}"/></svg></button>`;
 /* ---------- scene art (400 x 300, drawn back to front) ---------- */
 const OS=w=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`, O=OS(3);
 const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>`;
@@ -473,7 +516,6 @@ melon:`<path d="M8 38 A42 42 0 0 0 92 38Z" fill="#3fae6a" ${T}/><path d="M17 40 
 cake:`<rect x="10" y="86" width="80" height="8" rx="4" fill="#fff" ${T}/><rect x="18" y="50" width="64" height="38" rx="6" fill="#ffe3a8" ${T}/><path d="M18 62 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0 V56 q0 -6 -6 -6 H24 q-6 0 -6 6z" fill="#ff9ecb" ${T}/><rect x="46" y="28" width="8" height="22" fill="#3fa9f5" ${T2}/><path d="M50 28 q-7 -9 0 -17 q7 8 0 17z" fill="#ff8a3d" ${T2}/>`,
 carrot:`<path d="M50 34 Q40 14 30 12 M50 34 V8 M50 34 Q60 14 70 12" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M50 34 Q40 14 30 12 M50 34 V8 M50 34 Q60 14 70 12" fill="none" stroke="#3fae6a" stroke-width="5" stroke-linecap="round"/><path d="M50 96 Q28 60 36 34 q14 -10 28 0 Q72 60 50 96Z" fill="#ff8a3d" ${T}/><path d="M42 50 h8 M52 64 h8 M44 76 h6" stroke="#d96a1c" stroke-width="3" stroke-linecap="round"/>`,
 apple:`<path d="M50 30 q-30 -14 -34 16 q-2 30 22 42 q12 4 12 0 q0 4 12 0 q24 -12 22 -42 q-4 -30 -34 -16z" fill="#e23b3b" ${T}/><path d="M50 30 q0 -12 6 -18" fill="none" ${T}/><path d="M56 16 q12 -9 22 0 q-11 9 -22 0z" fill="#3fae6a" ${T2}/><ellipse cx="32" cy="48" rx="5" ry="9" fill="#fff" opacity=".5"/>`,
-drop:`<path d="M50 8 Q20 52 20 66 a30 30 0 0 0 60 0 Q80 52 50 8z" fill="#3fa9f5" ${T}/><path d="M36 64 q0 12 10 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`,
 bubble:`<circle cx="50" cy="50" r="38" fill="rgba(255,255,255,.55)" stroke="#5cc0e6" stroke-width="5"/><path d="M30 42 q4 -14 18 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
 heart:`<path d="M50 88 L14 50 A21 21 0 0 1 50 26 A21 21 0 0 1 86 50Z" fill="#ff5c8a" ${T}/>`,
 spark:`<path d="M50 6 Q54 46 94 50 Q54 54 50 94 Q46 54 6 50 Q46 46 50 6Z" fill="#ffe14d" ${T2}/>`,
@@ -511,8 +553,8 @@ function poke(el){const id=el.dataset.hot,c=hotCfg(id);if(!c)return;
   if(c.t){const k=S.scene+':'+id,v=!hotOn(S.scene,id);hot[k]=v;el.classList.toggle('on',v);say(v?c.s[0]:c.s[1]);return}
   el.classList.remove(c.a);void el.getBoundingClientRect();el.classList.add(c.a);el.addEventListener('animationend',()=>el.classList.remove(c.a),{once:true});say(c.s)}
 const sceneSVG=id=>`<svg class="scn" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${artOf(id)}</svg>`;
-const SHOPTABS=[['animals','Animals'],['dress','Dress-up'],['scenes','Scenes'],['furniture','Furniture'],['toys','Toys'],['treats','Treats'],['badges','Badges']];
-const EMOJI='🍎 🍌 🍐 🍓 🍇 🍊 🍉 🍑 🥝 🫐 🥕 🌽 🥒 🥦 🥔 🍠 🫛 🍅 🥑 🍞 🥐 🥯 🥞 🧇 🥣 🍚 🍝 🍜 🍕 🍔 🍟 🌭 🥪 🌮 🌯 🍗 🍖 🥓 🍳 🥚 🧀 🥛 🧈 🍦 🍪 🍩 🧁 🍫 🍿 🥨 🍘 🥜 🍯 🥤 🧃 🍤 🐟 🍣 🥟 🍲 🥗 🍽️'.split(' ');
+const SHOPTABS=[['animals','Animals'],['dress','Dress-up'],['scenes','Scenes'],['furniture','Furniture'],['toys','Toys'],['treats','Treats']];
+const EMOJI='🍎 🍌 🍐 🍓 🍇 🍊 🍉 🍑 🥝 🫐 🥕 🌽 🥒 🥦 🥔 🍠 🫛 🍅 🥑 🍞 🥐 🥯 🥞 🧇 🥣 🍚 🍝 🍜 🍕 🍔 🍟 🌭 🥪 🌮 🌯 🍗 🍖 🥓 🍳 🥚 🧀 🥛 🧈 🍦 🍪 🍩 🧁 🍫 🍿 🥨 🍘 🥜 🍯 🥤 🧃 🍤 🐟 🍣 🥟 🍲 🥗 🫙 🔺 🍽️'.split(' ');
 const TABS=[['today','Today','<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'],
   ['week','My Week','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
   ['trails','Chains','<path d="M5 20c0-5 4-4 4-8s5-3 5-7"/><circle cx="5" cy="20" r="2"/><circle cx="14" cy="5" r="2"/><path d="M17 14l3 3-3 3"/>'],
@@ -553,9 +595,9 @@ function starter(){
   const smo=f('Strawberry protein smoothie','🥤',L),bread=f('Dominos bread sticks','🥖',L),bagel=f('Mini bagel with cream cheese','🥯',L),
     slider=f('Turkey cheese tomatoes ranch slider','🍔',L);f('Cucumber sandwich','🥪',L);
   f('Cucumbers','🥒',N,'fv');const apple=f('Apple slices','🍎',N,'fv');f('Tomatoes','🍅',N,'fv');f('Red grapes','🍇',N,'fv');
-  f('Strawberries','🍓',N,'fv');f('Raspberries','🍒',N,'fv');const pick=f('Pickles','🥒',N,'fv');f('Carrots','🥕',N,'fv');
+  f('Strawberries','🍓',N,'fv');f('Raspberries','🍒',N,'fv');const pick=f('Pickles','🫙',N,'fv');f('Carrots','🥕',N,'fv');
   f('Popcorn','🍿',N,'carb');f('Cheez-Its','🧀',N,'carb');f('Goldfish','🐟',N,'carb');f('Ritz crackers','🍘',N,'carb');f('Saltine crackers','🍘',N,'carb');
-  f('Pretzels regular','🥨',N,'carb');f('Pretzel dots','🥨',N,'carb');f('Doritos','🌮',N,'carb');f('Tortilla chips','🌮',N,'carb');
+  f('Pretzels regular','🥨',N,'carb');f('Pretzel dots','🥨',N,'carb');f('Doritos','🔺',N,'carb');f('Tortilla chips','🌮',N,'carb');
   f('Graham crackers','🍪',N,'carb');f('Chewy bars','🍫',N,'carb');
   const hum=f('Chocolate hummus','🍫',N,'o');f('Nutella','🥜',N,'o');
   c('Pickles with cubed cheddar cheese','🧀',pick,'cheddar cubes on the side');
@@ -572,9 +614,10 @@ function starter(){
   c('Sweet pepper hummus','🫑',hum,'a new hummus flavor');
   return out;
 }
-const spot=(id,i)=>{const c=(ITEMS.find(a=>a.id===id)||{}).c;return {x:[16,84,32,68,10,90,24,76][i%8],y:c==='furniture'?70:86,s:1}};
+/* starting spot for a new thing, kept fully inside the scene however wide it is */
+const spot=(id,i)=>{const it=ITEMS.find(a=>a.id===id)||{w:14},h=it.w/2+2;return {x:Math.min(100-h,Math.max(h,[16,84,32,68,10,90,24,76][i%8])),y:it.c==='furniture'?70:86,s:1}};
 const PSPOT=[50,22,78,36,64,10,90,50];
-function fresh(){return {v:1,updatedAt:0,onboarded:false,kid:'',pets:{},active:'cat',scene:'meadow',placed:[],paws:0,owned:[],foods:starter(),days:{},wb:{},bw:{},wk:{},pin:'',fv:2,place:{},out:[],ppos:{}}}
+function fresh(){return {v:1,updatedAt:0,onboarded:false,kid:'',pets:{},active:'cat',scene:'meadow',placed:[],paws:0,owned:[],foods:starter(),days:{},wb:{},bw:{},wk:{},pin:'',fv:2,place:{},out:[],ppos:{},snd:false,talk:false,lastBackup:0}}
 function normalize(r){
   const b=fresh(); if(!r||typeof r!=='object')return b;
   const s=Object.assign(b,r);
@@ -601,6 +644,7 @@ function normalize(r){
   if(r.fv!==2){s.foods=starter();s.days={};s.wb={};s.bw={};s.wk={};s.fv=2;s.updatedAt=Date.now()} // her real food list replaces the examples
   for(const f of s.foods){if(!Array.isArray(f.meals)||!f.meals.length)f.meals=['ld'];if(!['fv','carb','o'].includes(f.g))f.g='o'}
   s.pin=typeof s.pin==='string'?s.pin:'';
+  s.snd=!!s.snd;s.talk=!!s.talk;s.lastBackup=Number(s.lastBackup)||0;
   s.paws=Number(s.paws)||0; return s;
 }
 let S=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return normalize(r)}catch(e){}return fresh()})();
@@ -621,6 +665,9 @@ const weekDays=()=>[0,1,2,3,4,5,6].map(i=>addDays(weekStart,i));
 const slotIds=(d,k)=>(peek(d).m[k]||[]).filter(food);
 const chainIn=(d,k)=>{const x=peek(d);return x.exat===k&&food(x.ex)?x.ex:null};
 const slotAll=(d,k)=>{const c=chainIn(d,k),a=slotIds(d,k);return c&&!a.includes(c)?a.concat(c):a};
+const hasChain=()=>S.foods.some(f=>f.kind==='explore');
+/* times she tasted a chain food and marked it green: three of these and a grown-up can make it a green food */
+const goodTries=id=>tries(id).filter(d=>FAR.includes(S.days[d].log.step)&&['ok','yum'].includes(S.days[d].log.feel)).length;
 /* menu rules */
 function snackNeeds(d,k){const fs=slotAll(d,k).map(food),n=[];
   if(!fs.some(f=>f.g==='fv'))n.push('a fruit or veggie');if(!fs.some(f=>f.g==='carb'))n.push('a chip, carb or bar');return n}
@@ -637,7 +684,7 @@ function dayIssues(d){
     if(!slotAll(d,k).length){out.push('Pick '+nm.toLowerCase());continue}
     if(MEALOF[k]==='s'){const n=snackNeeds(d,k);if(n.length)out.push(nm+' needs '+n.join(' and '))}
     else for(const id of ids){const c=clash(d,k,id);if(c)out.push(nm+': '+food(id).name+' repeats. '+c)}}
-  if(!food(peek(d).ex))out.push('Pick a food chain food');
+  if(hasChain()&&!food(peek(d).ex))out.push('Pick a food chain food'); // no chain foods left: the day can still be finished
   return out;
 }
 const planned=d=>dayIssues(d).length===0;
@@ -673,12 +720,35 @@ async function initSync(){
 }
 
 /* ---------- rewards ---------- */
-let toastT=0,awardQ=[],awardN=0;
+let toastT=0,awardQ=[],awardN=0,awardBig=false;
 function toast(msg){const t=$('#toast');t.innerHTML='<div class="toast">'+esc(msg)+'</div>';clearTimeout(toastT);toastT=setTimeout(()=>t.innerHTML='',2800)}
-function award(n,msg){S.paws+=n;awardN+=n;awardQ.push(msg);
-  if(awardQ.length===1)setTimeout(()=>{toast('+'+awardN+' gem'+(awardN>1?'s':'')+' · '+awardQ.join(' + '));awardQ=[];awardN=0;
-    const s=$('.stage');if(s){s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop')}},40)}
-function checkPlan(d){if(planned(d))day(d).rp=true}
+/* --- celebrations: soft sounds (off unless she turns them on), confetti, and a gem that flies to the counter --- */
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+let actx=null;
+const SND={gem:[[660,.12],[880,.2]],yay:[[523,.11],[659,.11],[784,.11],[1047,.32]],buy:[[587,.1],[784,.22]],tap:[[520,.07]]};
+function wake(){if(!S.snd)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;actx=actx||new A();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function tone(k){if(!S.snd)return;wake();if(!actx)return;
+  try{let t=actx.currentTime+.02;for(const [f,d] of SND[k]||[]){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.03);t+=d*.75}}catch(e){}}
+function speak(t){if(!S.talk||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+function confetti(n){if(calm())return;const d=document.createElement('div'),cols=['#ff6b5e','#ffc93c','#2fa27a','#3fa9f5','#b9a7f2','#ff9ecb'];d.className='cf';let h='';
+  for(let i=0;i<(n||36);i++)h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%6]};animation-delay:${(Math.random()*.35).toFixed(2)}s;animation-duration:${(1.1+Math.random()*.8).toFixed(2)}s;transform:rotate(${Math.floor(Math.random()*360)}deg)"></i>`;
+  d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function flyGem(){const c=$('#gemcount');if(!c)return;const p=c.parentElement,bump=()=>{p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')};
+  if(calm()||!document.body.animate){bump();return}
+  const r=c.getBoundingClientRect(),g=document.createElement('div'),x=innerWidth/2-13,y=innerHeight*.55;g.className='fly';g.innerHTML=gem;document.body.appendChild(g);
+  g.animate([{transform:`translate(${x}px,${y}px) scale(2.6)`,opacity:0},{transform:`translate(${x}px,${y-50}px) scale(2.6)`,opacity:1,offset:.3},{transform:`translate(${r.left-30}px,${r.top-4}px) scale(1)`,opacity:1}],{duration:850,easing:'ease-in'}).onfinish=()=>{g.remove();bump()}}
+function hopStage(){const s=$('.stage');if(s){s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop')}}
+/* a happy moment with no gems attached */
+function cheer(msg){setTimeout(()=>{toast(msg);confetti(26);tone('yay');hopStage()},80)}
+function award(n,msg,big){S.paws+=n;awardN+=n;awardQ.push(msg);if(big)awardBig=true;
+  if(awardQ.length===1)setTimeout(()=>{toast('+'+awardN+' gem'+(awardN>1?'s':'')+' · '+awardQ.join(' + '));const b=awardBig;awardQ=[];awardN=0;awardBig=false;
+    flyGem();if(b){confetti();tone('yay')}else tone('gem');hopStage()},40)}
+function checkPlan(d){if(planned(d)&&!day(d).rp){day(d).rp=true;cheer(dayName(d)+' is all planned!')}}
+/* tell her, the next time she opens the app, that a grown-up said yes */
+function tellApproved(){if(parent||!S.onboarded)return;let hit=false;for(const w of Object.values(S.wk))if(w&&w.ok&&w.told===false){w.told=true;hit=true}
+  if(hit){touch();setTimeout(()=>{toast('A grown-up said yes to your menu!');confetti();tone('yay');hopStage()},500)}}
+function whyPay(d,k){const x=day(d);x.ew=x.ew||{};if(!x.ew[k]){x.ew[k]=1;award(1,'Thanks for telling me more')}}
 function spend(id,price){
   if(S.owned.includes(id)||!price)return true;
   if(S.paws<price){toast('You need '+(price-S.paws)+' more gems for that');return false}
@@ -738,14 +808,16 @@ function petSVG(p){
 const chip=f=>`<span class="chip"><span>${esc(f.emoji)}</span>${esc(f.name)}</span>`;
 function whyLine(o){const p=[],fs=(o.foods||[]).map(food).filter(Boolean).map(f=>f.name);
   if(fs.length)p.push(fs.join(', '));if((o.no||[]).length)p.push('didn’t like: '+o.no.join(', ').toLowerCase());if((o.yes||[]).length)p.push('liked: '+o.yes.join(', ').toLowerCase());if(o.note)p.push('“'+o.note+'”');return p.join(' · ')}
+const lightsHTML=(d,k,r,any)=>`<div class="lights" role="group" aria-label="How was ${SLOTNAME[k].toLowerCase()}?">${LIGHTS.map(([c,n,t])=>lightBtn(c,r&&r.c===c,`data-act="rate" data-day="${d}" data-slot="${k}" data-c="${c}"`,n+', '+t,!any)).join('')}</div>`;
+/* the line under a rated meal: what she said, or a nudge that tapping the light again earns one more gem. Always present so the page never jumps. */
+function rateLine(d,k,r){if(!r||!r.c)return '';const w=whyLine(r);if(w)return w;const x=peek(d);return x.ew&&x.ew[k]?'':'Tap '+CNAME[r.c]+' again to tell me more · 1 more gem'}
 function slotsHTML(d,withEx,withRate){
   const x=peek(d);
   let h=SLOTS.map(([k,l])=>{const cf=food(chainIn(d,k)),fs=(x.m[k]||[]).map(food).filter(f=>f&&f!==cf),r=x.rate&&x.rate[k],any=fs.length||cf;
     const b=`<button class="slot" data-act="pick" data-day="${d}" data-slot="${k}"><span class="slot-l">${l}</span><span class="slot-f">${any?(cf?`<span class="chip chain"><span>${esc(cf.emoji)}</span>${esc(cf.name)}</span>`:'')+fs.map(chip).join(''):'<span class="add">+ choose</span>'}</span></button>`;
     if(!withRate)return b;
-    const w=r&&r.c&&r.c!=='g'?whyLine(r):'';
-    return `<div class="mealrow">${b}<div class="lights" role="group" aria-label="How was ${SLOTNAME[k].toLowerCase()}?">${LIGHTS.map(([c,n,t])=>`<button class="light ${c} ${r&&r.c===c?'on':''}" data-act="rate" data-slot="${k}" data-c="${c}" aria-pressed="${!!(r&&r.c===c)}" aria-label="${n}, ${t}" ${any?'':'disabled'}>${r&&r.c===c?'✓':''}</button>`).join('')}</div></div>${w?`<p class="whyline">${esc(w)}</p>`:''}`}).join('');
-  if(withEx){const f=food(x.ex);h+=`<button class="slot ex" data-act="pickex" data-day="${d}"><span class="slot-l">Food chain</span><span class="slot-f">${f?(x.exat?`<span class="soft">↑ ${esc(f.name)} is in ${SLOTNAME[x.exat].toLowerCase()}. Tap to change.</span>`:chip(f)+'<span class="soft">Tap to pick its meal</span>'):'<span class="add">+ choose a food chain food</span>'}</span></button>`}
+    return `<div class="mealrow">${b}${lightsHTML(d,k,r,any)}</div>${any?`<p class="whyline">${esc(rateLine(d,k,r))}</p>`:''}`}).join('');
+  if(withEx&&(hasChain()||food(x.ex))){const f=food(x.ex);h+=`<button class="slot ex" data-act="pickex" data-day="${d}"><span class="slot-l">Food chain</span><span class="slot-f">${f?(x.exat?`<span class="soft">↑ ${esc(f.name)} is in ${SLOTNAME[x.exat].toLowerCase()}. Tap to change.</span>`:chip(f)+'<span class="soft">Tap to pick its meal</span>'):'<span class="add">+ choose a food chain food</span>'}</span></button>`}
   return `<div class="slots">${h}</div>`;
 }
 function whyHTML(o,act){
@@ -756,15 +828,25 @@ const noteHTML=(n,d,i)=>`<div class="note ${n.who}"><span><b>${n.who==='parent'?
 function notesCard(d){const ns=peek(d).notes||[];
   return `<section class="card"><div class="row sp"><h2>Notes</h2><button class="btn sm" data-act="note" data-day="${d}">${parent?'Add a grown-up note':'Write a note'}</button></div>
   ${ns.length?ns.map((n,i)=>noteHTML(n,d,i)).join(''):'<p class="soft">Anything to remember about today’s food? Write it here.</p>'}</section>`}
+/* the buddy's words change a little from day to day, and tapping the buddy brings up a friendly extra */
+const vary=a=>a[parse(today()).getDate()%a.length];
+const CHAT=['Boop! That tickles.','I like planning with you.','High five!','You are a great menu maker.','Want to play? Tap the Buddy tab.','I’m so glad you’re here.','Tee hee!','I think rainbows are the best color.','Planning is my favorite game.','You picked a good day to visit me.','Wiggle wiggle!','I saved you a spot next to me.'];
+let chatN=Math.floor(Math.random()*CHAT.length);
 function petLine(){
   const t=today(),x=peek(t),f=food(x.ex),n=S.kid?', '+S.kid:'';
   if(asleep)return 'Zzz… I’m snoozing. Wake me up on the Buddy tab!';
-  if(x.log&&x.log.step==='none')return 'Thanks for telling me. No rush at all. Tomorrow is a brand new day.';
-  if(x.log&&f)return 'You explored '+f.name+' today! That took real bravery.';
-  if(SLOTS.some(([k])=>!slotAll(t,k).length))return 'Hi'+n+'! Want to pick what’s on the menu today?';
-  if(!f)return 'Today’s menu looks great. Want to pick a food chain food?';
-  return 'I’m curious about '+f.name+' too. Even a tiny hello counts.';
+  if(x.log&&x.log.step==='none')return vary(['Thanks for telling me. No rush at all. Tomorrow is a brand new day.','Thanks for checking in. We can say hello another day.','No rush. I’m happy you told me.']);
+  if(x.log&&f)return vary(['You explored '+f.name+' today! That took real bravery.','You said hello to '+f.name+' today. I’m proud of you.','Exploring '+f.name+' was brave. High five!']);
+  if(SLOTS.some(([k])=>!slotAll(t,k).length))return vary(['Hi'+n+'! Want to pick what’s on the menu today?','Hi'+n+'! Shall we fill in today’s menu?','Hello'+n+'! Let’s plan today together.']);
+  if(!f)return hasChain()?vary(['Today’s menu looks great. Want to pick a food chain food?','Nice menu! Which food chain food shall we meet today?']):vary(['Today’s menu looks great!','What a nice menu for today.']);
+  return vary(['I’m curious about '+f.name+' too. Even a tiny hello counts.','I wonder what '+f.name+' is like. Looking counts!','We can meet '+f.name+' together. Any step is a good step.']);
 }
+/* yesterday's meals she did not get to mark */
+function yesterdayCard(){const y=addDays(today(),-1),x=peek(y),ks=SLOTS.filter(([k])=>slotAll(y,k).length);
+  if(!ks.length||ks.every(([k])=>x.rate&&x.rate[k]&&x.rate[k].c))return '';
+  return `<section class="card"><h2>Yesterday</h2><p class="soft">Missed a light? You can still tell me how these were.</p><div class="slots">${ks.map(([k,l])=>{const r=x.rate&&x.rate[k];
+    return `<div class="mealrow"><div class="slot flat"><span class="slot-l">${l}</span><span class="slot-f">${slotAll(y,k).map(food).map(chip).join('')}</span></div>${lightsHTML(y,k,r,true)}</div><p class="whyline">${esc(rateLine(y,k,r))}</p>`}).join('')}</div></section>`}
+const surpriseBtn=d=>`<button class="btn sm" data-act="surprise" data-day="${d}">${armed==='shuf'+d?'Tap again to shuffle':planned(d)?'Shuffle this day':'Surprise me'}</button>`;
 const thumb=id=>`<svg class="sw" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><svg y="-60" width="400" height="300" viewBox="0 0 400 300">${artOf(id)}</svg></svg>`;
 function thingPos(id){const q=S.place[id],it=ITEMS.find(i=>i.id===id);
   if(q.by&&S.out.includes(q.by)&&S.ppos[q.by]){const p=S.ppos[q.by];return {x:p.x+9,y:p.y-12,z:Math.round(p.y)+12}}
@@ -772,7 +854,7 @@ function thingPos(id){const q=S.place[id],it=ITEMS.find(i=>i.id===id);
 function stage(big){
   const sc=SCENES.find(s=>s.id===S.scene)||SCENES[0];
   if(!big)return `<div class="stage ${asleep?'night':''}">${sceneSVG(sc.id)}${sc.sun?'<div class="sun"></div>':''}${sc.sky?`<div class="moon">${icon('moon')}</div>`:''}
-  ${petSVG(petObj(S.active))}<div class="bubble"><small>${esc(petName())} says</small>${esc(petLine())}</div><div class="veil"></div><div class="zzz">z z Z</div></div>`;
+  <button class="petb" data-act="petpoke" aria-label="${esc(petName())}. Tap to say hi.">${petSVG(petObj(S.active))}</button><div class="bubble" data-act="hear"><small>${esc(petName())} says</small>${esc(petLine())}</div><div class="veil"></div><div class="zzz">z z Z</div></div>`;
   const things=S.placed.map(id=>{const it=ITEMS.find(i=>i.id===id),q=S.place[id];if(!it||!q)return '';const t=thingPos(id);
     return `<button class="thing ${sel===id?'sel':''}" data-id="${id}" style="left:${t.x}%;top:${t.y}%;width:${(it.w*q.s).toFixed(1)}%;z-index:${t.z}" aria-label="${esc(it.n)}. Drag to move.">${icon(id)}</button>`}).join('');
   const actors=S.out.filter(sp=>S.pets[sp]).map(sp=>{const q=S.ppos[sp];
@@ -783,26 +865,30 @@ function stage(big){
 
 function exploreCard(){
   const t=today(),x=peek(t),f=food(x.ex),lock=wkOf(t).ok&&!parent;
-  if(!f)return `<section class="card explore"><h2>Today’s food chain</h2><p>Pick one food chain food for today. You decide how far to go with it.</p><div><button class="btn go" data-act="pickex" data-day="${t}">Pick a food chain food</button></div></section>`;
-  const par=food(f.cousinOf),n=tries(f.id).length,log=x.log,worth=par?5:3;
+  if(!f)return hasChain()?`<section class="card explore"><h2>Today’s food chain</h2><p class="soft">A food chain food is a food you already like with one small thing changed.</p><p>Pick one for today. You decide how far to go with it.</p><div><button class="btn go" data-act="pickex" data-day="${t}">Pick a food chain food</button></div></section>`
+    :`<section class="card explore"><h2>Today’s food chain</h2><p>There are no chain foods to try right now. Ask a grown-up to add new ones.</p></section>`;
+  const par=food(f.cousinOf),log=x.log,worth=par?5:3,far=!!log&&FAR.includes(log.step);
   let h=`<section class="card explore"><div class="row sp"><h2>Today’s food chain</h2>${lock?'':`<button class="btn sm ghost" data-act="pickex" data-day="${t}">Change</button>`}</div>
-  <div class="exfood"><div class="big">${esc(f.emoji)}</div><div><h3>${esc(f.name)}</h3><p class="soft">${par?'Next link after '+esc(par.name)+(f.diff?' · what’s different: '+esc(f.diff):''):esc(f.diff||'A new food to meet')}</p><p class="soft">${x.exat?'With '+SLOTNAME[x.exat].toLowerCase()+' · ':''}${n?'Tried '+n+' time'+(n>1?'s':'')+' so far':'First meeting'} · worth ${worth} ${gem}</p></div></div>
+  <div class="exfood"><div class="big">${esc(f.emoji)}</div><div><h3>${esc(f.name)}</h3><p class="soft">${par?'Next link after '+esc(par.name)+(f.diff?' · what’s different: '+esc(f.diff):''):esc(f.diff||'A new food to meet')}</p><p class="soft">${x.exat?'With '+SLOTNAME[x.exat].toLowerCase()+' · ':''}Any step earns ${worth} ${gem}</p></div></div>
   <p><b>${log?'How far did you go?':'How far did you go? Every step counts the same.'}</b></p><div class="steps">`;
   h+=STEPS.map(([k,l])=>`<button class="step ${log&&log.step===k?'on':''}" data-act="log" data-step="${k}">${l}</button>`).join('');
   h+=`<button class="step none ${log&&log.step==='none'?'on':''}" data-act="log" data-step="none">Not today</button></div>`;
-  if(log&&log.step!=='none'){h+=`<p><b>How was it?</b> <span class="soft">Green adds it to your green foods for 7 more gems.</span></p><div class="lightcap"><div class="lights">`+LIGHTS.map(([c,n,t])=>`<button class="light ${c} ${log.c===c?'on':''}" data-act="exrate" data-c="${c}" aria-pressed="${log.c===c}" aria-label="${n}, ${t}">${log.c===c?'✓':''}</button>`).join('')+`</div><span class="soft">${log.c?{g:'Green: it was good!',y:'Yellow: so-so',r:'Red: not good'}[log.c]:'green = good · yellow = so-so · red = not good'}</span></div>`;
+  /* the colour question only comes after a real taste; a food becomes a green food after three greens and a grown-up's yes */
+  if(far){const n=goodTries(f.id);
+    h+=`<p><b>How was it?</b></p><div class="lightcap"><div class="lights">`+LIGHTS.map(([c,nm,tx])=>lightBtn(c,log.c===c,`data-act="exrate" data-c="${c}"`,nm+', '+tx)).join('')+`</div><span class="soft">${log.c?{g:'Green: it was good!',y:'Yellow: so-so',r:'Red: not good'}[log.c]:'green = good · yellow = so-so · red = not good'}</span></div>`;
     if(log.c==='y'||log.c==='r')h+=whyHTML(log,'exwhy');
-    if(log.c==='g')h+=`<p><b>${esc(f.name)} is on your green foods list now!</b></p>`}
+    if(log.c==='g')h+=f.kind==='safe'?`<p><b>${esc(f.name)} is one of your green foods!</b></p>`:n>=3?`<p><b>${esc(f.name)} is ready to be a green food. Tell a grown-up!</b></p>`:`<p class="soft">That’s green number ${n} for ${esc(f.name)}. After 3 greens, a grown-up can add it to your green foods.</p>`}
+  else if(log&&log.step!=='none')h+=`<p class="soft">That counts! Thanks for saying hello to ${esc(f.name)}.</p>`;
   return h+'</section>';
 }
 function viewToday(){
   const t=today(),sun=parse(t).getDay()===0,nw=addDays(monday(t),7),lock=wkOf(t).ok&&!parent;
   const plan=sun&&!(S.wk[nw]||{}).sent?`<section class="card plan"><h2>It’s planning day!</h2><p>Plan next week’s menu and send it to a grown-up for 25 ${gem}</p><div><button class="btn go" data-act="gonext">Plan next week</button></div></section>`:'';
-  return `<h1>${esc(dayName(t))}, ${shortDate(t)}</h1>${stage(false)}${plan}${exploreCard()}
-  <section class="card today"><div class="row sp"><h2>Today’s menu</h2>${lock?'<span class="tag l">Approved</span>':`<button class="btn sm" data-act="surprise" data-day="${t}">Surprise me</button>`}</div>
-  <p class="soft">After each meal, tap a light. Green means good, yellow means so-so, red means not good. Green earns 1 ${gem} and yellow or red earns 3 ${gem}</p>${slotsHTML(t,false,true)}</section>
-  ${notesCard(t)}
-  <div class="row"><a class="btn" style="background:var(--sun)" href="#week" data-act="gonext">Plan my week</a><a class="btn" href="#buddy">Play with ${esc(petName())}</a></div>`;
+  return `<h1>${esc(dayName(t))}, ${shortDate(t)}</h1><div class="two"><div class="col">${stage(false)}${plan}${exploreCard()}</div><div class="col">
+  <section class="card today"><div class="row sp"><h2>Today’s menu</h2>${lock?'<span class="tag l">Approved</span>':surpriseBtn(t)}</div>
+  <p class="soft">After each meal, tap a light to tell me how it was. Any light earns 2 ${gem}</p>${slotsHTML(t,false,true)}</section>
+  ${yesterdayCard()}${notesCard(t)}
+  <div class="row"><a class="btn" style="background:var(--sun)" href="#week" data-act="gonext">Plan my week</a><a class="btn" href="#buddy">Play with ${esc(petName())}</a></div></div></div>`;
 }
 function weekTitle(){const m=monday(today());return weekStart===m?'This week':weekStart===addDays(m,7)?'Next week':'Week of '+shortDate(weekStart)}
 const weekNav=tag=>`<div class="weeknav"><button class="btn sm" data-act="week" data-n="-1" aria-label="Previous week">‹ Back</button><${tag} style="text-align:center">${weekTitle()}<br><span class="soft">${shortDate(weekStart)} to ${shortDate(addDays(weekStart,6))}</span></${tag}><button class="btn sm" data-act="week" data-n="1" aria-label="Next week">Next ›</button></div>`;
@@ -813,20 +899,24 @@ function viewWeek(){
   if(w.ok)st=`<h3>Approved ✓</h3><p class="soft">A grown-up said yes to this menu.${parent?'':' Ask a grown-up if something needs to change.'}</p>`;
   else if(w.sent)st=`<h3>Sent to a grown-up</h3><p class="soft">${done<7?'Some days need fixing before it can be approved.':'Waiting for a yes.'}</p>`;
   else st=`<h3>${done} of 7 days ready</h3><p class="soft">Fill every day, then send your week to a grown-up for 25 gems.</p>`;
-  const btn=parent?approveBtn():(!w.sent&&!w.ok?`<button class="btn go" data-act="sendweek" ${done===7?'':'disabled'}>Send my week${w.paid?'':' · 25 gems'}</button>`:'');
+  /* once sent, a quiet button stays in the same spot so nothing below it jumps */
+  const btn=parent?approveBtn():(!w.sent&&!w.ok?`<button class="btn go" data-act="sendweek" ${done===7?'':'disabled'}>Send my week${w.paid?'':' · 25 gems'}</button>`:`<button class="btn" disabled>${w.ok?'Approved ✓':'Sent ✓'}</button>`);
+  const status=d=>{const iss=dayIssues(d),todo=iss.filter(i=>i.startsWith('Pick ')),prob=iss.filter(i=>!i.startsWith('Pick '));
+    if(!iss.length)return '<p class="ready">✓ This day is ready</p>';
+    return (todo.length?`<p class="left">${todo.length} spot${todo.length>1?'s':''} left to pick</p>`:'')+(prob.length?`<ul class="need">${prob.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'')};
   return `${weekNav('h1')}
   <section class="card"><div class="row sp"><div>${st}</div><div class="track">${ds.map(d=>`<span class="${planned(d)?'on':''}">${dayName(d)[0]}</span>`).join('')}</div></div>${btn?`<div>${btn}</div>`:''}
   <details><summary><b>Menu rules</b></summary><ul class="plain soft"><li>Each snack has one fruit or veggie and one chip, carb or bar.</li><li>No food twice in one day across breakfast, lunch and dinner.</li><li>Breakfast, lunch and dinner can’t repeat a food from the same meal the day before.</li><li>Every day has one food chain food.</li></ul></details></section>
-  <div class="days">${ds.map(d=>{const iss=dayIssues(d);return `<section class="card ${d===t?'today':''}"><div class="dayhead"><h2>${dayName(d)}</h2><span class="soft">${d===t?'Today · ':''}${shortDate(d)}</span></div>${slotsHTML(d,true,false)}
-  ${iss.length?`<ul class="need">${iss.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'<p class="ready">✓ This day is ready</p>'}
-  ${lock?'':`<div><button class="btn sm" data-act="surprise" data-day="${d}">Surprise me</button></div>`}</section>`}).join('')}</div>`;
+  <div class="days">${ds.map(d=>`<section class="card ${d===t?'today':''}"><div class="dayhead"><h2>${dayName(d)}</h2><span class="soft">${d===t?'Today · ':''}${shortDate(d)}</span></div>${slotsHTML(d,true,false)}
+  ${status(d)}
+  ${lock?'':`<div>${surpriseBtn(d)}</div>`}</section>`).join('')}</div>`;
 }
 function stoneHTML(f,root){
   const n=tries(f.id).length,last=tries(f.id).slice(-1)[0],fe=last&&FEELS.find(x=>x[0]===S.days[last].log.feel);
   const cls=f.kind==='safe'?(f.grad?'new':'safe'):'';
   const label=f.kind==='safe'?(f.grad?'<span class="tag s">New green food</span>':'<span class="tag l">Green food</span>'):(n?'<span class="tag c">Trying</span>':'<span class="tag">Not met yet</span>');
-  const ok=tries(f.id).filter(d=>['bite','ate'].includes(S.days[d].log.step)&&['ok','yum'].includes(S.days[d].log.feel)).length>=3;
-  return `<button class="stone ${cls}" ${parent?`data-act="editfood" data-id="${f.id}"`:''}><span class="em">${esc(f.emoji)}</span><span><b>${esc(f.name)}</b>${label}${!root&&f.diff?` <span class="soft">${esc(f.diff)}</span>`:''}</span>
+  const ok=goodTries(f.id)>=3;
+  return `<button class="stone ${cls}" data-act="chaininfo" data-id="${f.id}"><span class="em">${esc(f.emoji)}</span><span><b>${esc(f.name)}</b>${label}${!root&&f.diff?` <span class="soft">${esc(f.diff)}</span>`:''}</span>
   <span class="stamps">${n?'Tried '+n+'×':''} ${fe?fe[1]:''}</span></button>${f.kind==='explore'&&ok?`<div class="gradbar">${parent?`<button class="btn sm leaf" data-act="grad" data-id="${f.id}">Add to her green foods</button>`:'<span class="soft">Ready to be a green food! Ask a grown-up.</span>'}</div>`:''}`;
 }
 function viewTrails(){
@@ -834,19 +924,12 @@ function viewTrails(){
   const roots=S.foods.filter(f=>(!f.cousinOf||!food(f.cousinOf))&&kids(f.id).length);
   const free=S.foods.filter(f=>f.kind==='explore'&&(!f.cousinOf||!food(f.cousinOf))&&!kids(f.id).length);
   const walk=(f,seen)=>{let h='';for(const k of kids(f.id)){if(seen.has(k.id))continue;seen.add(k.id);h+='<div class="link"></div>'+stoneHTML(k,false)+walk(k,seen)}return h};
-  let h=`<h1>Food chains</h1><p>Each chain starts at a green food you already like. Every link after it is the same food with one small thing changed. Trying a chain food is worth 5 ${gem}</p>`;
+  let h=`<h1>Food chains</h1><p>Each chain starts at a green food you already like. Every link after it is the same food with one small thing changed. Trying a chain food is worth 5 ${gem} Tap any food to see how it’s going.</p>`;
   h+=roots.map(r=>`<section class="card"><h3>The ${esc(r.name)} chain</h3><div class="trail">${stoneHTML(r,true)}${walk(r,new Set([r.id]))}</div>
     ${parent?`<div><button class="btn sm" data-act="newfood" data-kind="explore" data-cousin="${r.id}">+ Add a link</button></div>`:''}</section>`).join('');
   if(free.length)h+=`<section class="card"><h3>Other new foods</h3><div class="trail" style="gap:8px">${free.map(f=>stoneHTML(f,false)).join('')}</div></section>`;
   if(!roots.length&&!free.length)h+=`<section class="card"><p>No food chains yet.</p></section>`;
   return h+(parent?`<div><button class="btn go" data-act="newfood" data-kind="explore">Start a new chain</button></div>`:'<p class="soft">A grown-up can add new chain foods.</p>');
-}
-function badges(){
-  const pd=Object.values(S.days).filter(d=>d.rp).length,tr=Object.values(S.days).filter(d=>d.log&&d.log.step!=='none').length,
-    gr=S.foods.filter(f=>f.grad).length,wk=Object.values(S.wk).filter(w=>w&&w.paid).length,an=Object.keys(S.pets).length;
-  return [['First menu','Plan one full day',pd>=1],['Week planner','Plan a whole week',wk>=1],['First hello','Try one chain food',tr>=1],
-    ['High five','5 chain food tries',tr>=5],['Chain hiker','15 chain food tries',tr>=15],['Chain legend','30 chain food tries',tr>=30],
-    ['New favorite','A new green food',gr>=1],['Chain champion','3 new green foods',gr>=3],['Animal friend','Have 3 animals',an>=3],['Full zoo','Collect all 8 animals',an>=8]];
 }
 const price=p=>`<span class="stamps">${gem} ${p}</span>`;
 function shopBody(){
@@ -854,10 +937,9 @@ function shopBody(){
   if(shopTab==='animals')return `<p class="soft">Collect them all. Each animal keeps its own name and outfit. Tap one you have to play with it.</p><div class="grid">${SPECIES.map(sp=>{const has=!!S.pets[sp],on=has&&S.active===sp;
     return `<button class="item ${on?'on':''} ${has?'':'locked'}" data-act="animal" data-s="${sp}">${petSVG(petObj(sp))}<b>${has?esc(S.pets[sp].name):cap(sp)}</b>${has?`<span class="tag ${on?'l':''}">${on?'Playing now':cap(sp)}</span>`:price(PETPRICE)}</button>`}).join('')}</div>`;
   if(shopTab==='dress')return `<p class="soft">Clothes are shared, so every animal can wear what you own. Tap to put on or take off.</p><div class="grid">${WEAR.map(w=>{const on=p.wearing.includes(w.id);
-    return `<button class="item ${on?'on':''}" data-act="wear" data-id="${w.id}"><b>${w.n}</b>${own(w.id)?`<span class="tag ${on?'l':''}">${on?'Wearing':'Owned'}</span>`:price(w.p)}</button>`}).join('')}</div>`;
+    return `<button class="item ${on?'on':''}" data-act="wear" data-id="${w.id}">${petSVG(Object.assign(petObj(S.active),{wearing:[w.id]}))}<b>${w.n}</b>${own(w.id)?`<span class="tag ${on?'l':''}">${on?'Wearing':'Owned'}</span>`:price(w.p)}</button>`}).join('')}</div>`;
   if(shopTab==='scenes')return `<p class="soft">Once a scene is yours, switch back and forth as much as you like.</p><div class="grid">${SCENES.map(d=>{const on=S.scene===d.id,o=!d.p||own(d.id);
     return `<button class="item ${on?'on':''}" data-act="scene" data-id="${d.id}">${thumb(d.id)}<b>${d.n}</b>${o?`<span class="tag ${on?'l':''}">${on?'Here now':'Owned'}</span>`:price(d.p)}</button>`}).join('')}</div>`;
-  if(shopTab==='badges')return `<div class="grid">${badges().map(([n,d,on])=>`<div class="badge ${on?'on':''}"><b>${n}</b><span class="soft">${d}</span></div>`).join('')}</div>`;
   const note={furniture:'Tap furniture you own to put it out. Then drag it anywhere in the scene.',toys:'Put a toy out, drag it where you like, or drop it on an animal to hold.',treats:'Buy a treat once and it never runs out. Put it out, then drag it to an animal to eat.'}[shopTab];
   return `<p class="soft">${note}</p><div class="grid">${ITEMS.filter(i=>i.c===shopTab).map(i=>{const on=S.placed.includes(i.id);
     return `<button class="item ${on?'on':''}" data-act="item" data-id="${i.id}">${icon(i.id)}<b>${i.n}</b>${own(i.id)?`<span class="tag ${on?'l':''}">${on?'Out now':'Owned'}</span>`:price(i.p)}</button>`}).join('')}</div>`;
@@ -877,13 +959,13 @@ function tray(){
     +grp('Furniture',items('furniture'))+grp('Toys',items('toys'))+grp('Treats',items('treats'))+`</div>`;
 }
 function viewBuddy(){
-  return `<div class="row sp"><h1 id="bh">${esc(petName())}</h1><button class="btn sm" data-act="buddyedit">Name and color</button></div>${stage(true)}
-  <div class="playrow"><button class="btn" data-act="feed">${icon('carrot')}Feed</button><button class="btn" data-act="water">${icon('drop')}Water</button>
-  <button class="btn" data-act="wash">${icon('bubble')}Wash</button><button class="btn" data-act="sun" id="sunbtn">${icon(asleep?'sunny':'moon')}${asleep?'Sun up':'Sun down'}</button></div>
-  <div id="tb">${toolbar()}</div><div id="tw">${tray()}</div>
+  return `<div class="bud"><div class="budL"><div class="row sp"><h1 id="bh">${esc(petName())}</h1><button class="btn sm" data-act="buddyedit">Name and color</button></div>${stage(true)}
+  <div class="playrow"><button class="btn" data-act="feed">${icon('carrot')}Feed</button>
+  <button class="btn" data-act="wash">${icon('bubble')}Wash</button><button class="btn" data-act="sun" id="sunbtn">${icon(asleep?'sunny':'moon')}${asleep?'Sun up':'Sun down'}</button></div></div>
+  <div class="budR"><div id="tb">${toolbar()}</div><div id="tw">${tray()}</div>
   <h2>Shop</h2>
   <div class="pills" role="tablist">${SHOPTABS.map(([id,l])=>`<button class="${shopTab===id?'on':''}" data-act="shoptab" data-id="${id}" role="tab" aria-selected="${shopTab===id}">${l}</button>`).join('')}</div>
-  <section class="card">${shopBody()}</section>`;
+  <section class="card">${shopBody()}</section></div></div>`;
 }
 function dayText(d){const x=peek(d);let out='\n'+dayName(d)+' '+shortDate(d)+'\n';
 
@@ -903,7 +985,24 @@ function rangeDays(){const all=Object.keys(S.days).filter(hasData).sort();
 function reportText(){const ds=rangeDays().filter(hasData);
   let out='Buddy Bites report'+(S.kid?' · '+S.kid:'')+'\n'+(ds.length?shortDate(ds[0])+', '+parse(ds[0]).getFullYear()+' to '+shortDate(ds[ds.length-1])+', '+parse(ds[ds.length-1]).getFullYear():'')+'\nMenu, what she marked each meal, food chain tries and notes.\n';
   if(!ds.length)return out+'\nNothing is saved for these dates yet.\n';
-  for(const d of ds)out+=dayText(d);return out}
+  for(const d of ds)out+=dayText(d);
+  const pt=patternsText();if(pt)out+='\nPatterns: foods marked yellow or red\n'+pt.split('\n').map(l=>'  '+l).join('\n')+'\n';
+  return out}
+/* per-food tally of her marks across the report dates, for spotting what keeps going wrong and why */
+function patterns(){const m={},get=id=>m[id]||(m[id]={g:0,y:0,r:0,no:{}});
+  const add=(id,o)=>{const e=get(id);e[o.c]++;if(o.c!=='g')for(const n of o.no||[])e.no[n]=(e.no[n]||0)+1};
+  for(const d of rangeDays()){const x=S.days[d];if(!x||!x.m)continue;
+    for(const [k] of SLOTS){const r=x.rate&&x.rate[k];if(!r||!CNAME[r.c])continue;
+      const all=slotAll(d,k),named=(Array.isArray(r.foods)?r.foods:[]).filter(i=>all.includes(i));
+      for(const id of (r.c!=='g'&&named.length?named:all))add(id,r)}
+    const l=x.log;if(l&&CNAME[l.c]&&food(x.ex)&&!(x.exat&&x.rate&&x.rate[x.exat]&&x.rate[x.exat].c))add(x.ex,l)}
+  return Object.keys(m).filter(food).map(id=>Object.assign({f:food(id)},m[id])).sort((a,b)=>(b.r*2+b.y)-(a.r*2+a.y)||b.g-a.g)}
+function patternsText(){
+  return patterns().filter(p=>p.r||p.y).map(p=>p.f.name+': '+[p.r?'red '+p.r+'×':'',p.y?'yellow '+p.y+'×':'',p.g?'green '+p.g+'×':''].filter(Boolean).join(', ')
+    +(Object.keys(p.no).length?' · didn’t like: '+Object.entries(p.no).sort((a,b)=>b[1]-a[1]).map(([n,c])=>n.toLowerCase()+(c>1?' ('+c+')':'')).join(', '):'')).join('\n')}
+function weekSummary(){const ab={b:'B',s1:'S',l:'L',s2:'S',d:'D'};
+  return `<ul class="sum">${weekDays().map(d=>{const f=food(peek(d).ex);
+    return `<li><b>${dayName(d).slice(0,3)}</b> ${SLOTS.map(([k])=>`<span class="soft">${ab[k]}</span> ${esc(slotAll(d,k).map(i=>food(i).name).join(', ')||'–')}`).join(' · ')}${f?` · <span class="soft">Chain</span> ${esc(f.name)}`:''}</li>`}).join('')}</ul>`}
 function csvText(){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Date','Day','Meal','Foods','Mark','Did not like','Liked','Which food','Her comment','Food chain step','Note']];
   const names=a=>(a||[]).map(food).filter(Boolean).map(f=>f.name).join(', ');
@@ -919,9 +1018,9 @@ function csvText(){
 const exportOf=k=>k==='grocery'?groceryText():k==='report'?reportText():notesText();
 /* hand a file to the device: share sheet on iPad, download elsewhere, text on screen as a last resort */
 async function saveFile(name,text,type,kind){
-  try{const f=new File([text],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const f=new File([text],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e&&e.name==='AbortError')return false}
   try{const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){}
-  exportKind=kind;exportText=text.replace(/^﻿/,'');toast('Saving '+name);render();
+  exportKind=kind;exportText=text.replace(/^﻿/,'');toast('Saving '+name);render();return true;
 }
 function whyText(o){const w=whyLine(o);return w?' ('+w+')':''}
 function notesText(){
@@ -947,19 +1046,25 @@ function viewGrown(){
   <li>The week runs Monday to Sunday. On Sundays the app opens on next week so she can plan ahead.</li>
   <li>Menu rules: each snack has one fruit or veggie plus one chip, carb or bar. A food can’t appear twice in one day across breakfast, lunch and dinner. The same food can’t be in the same meal two days in a row. Every day has one food chain food.</li>
   <li>When all seven days follow the rules she sends the week to you and earns 25 gems. You approve it here or on the My Week tab. An approved week is locked for her. You can still change it.</li>
-  <li>After each meal she taps green, yellow or red. Green earns 1 gem, yellow or red earns 3. Yellow and red ask what she did and didn’t like.</li>
-  <li>The food chain food sits inside the meal she picks for it. Trying it earns 5 gems for any step, from looking to eating, and “Not today” earns 1 for checking in honestly. She then marks it green, yellow or red. Green moves it to her green foods straight away and earns 7 more.</li>
-  <li>Scenes cost 50 gems, animals 75, everything else 5 to 20. Feeding, washing and bedtime play are free, and the buddy never gets sad or hungry.</li>
+  <li>After each meal she taps green, yellow or red. Any colour earns 2 gems, so no answer is worth more than another. Telling more about it earns 1 more: yellow and red ask what she did and didn’t like, and tapping a light a second time opens that question again. Yesterday’s unmarked meals show on the Today tab so she can catch up.</li>
+  <li>The food chain food sits inside the meal she picks for it. Trying it earns 5 gems for any step, from looking to eating, and “Not today” earns 1 for checking in honestly. Only after a bite or more is she asked to mark it green, yellow or red. When a chain food has been green three times, the Chains tab shows you a button to add it to her green foods, and that earns her 7 more.</li>
+  <li>If there are no chain foods left to try, days can be planned without one until you add more.</li>
+  <li>Scenes cost 50 gems, animals 75, everything else 5 to 20, and she is asked before any gems are spent. Feeding, washing and bedtime play are free, and the buddy never gets sad or hungry.</li>
+  <li>Set your PIN before she starts using the app, because the first person to open this tab chooses it. Grown-up mode locks itself after 3 minutes without a tap, and when the app has been closed for a moment.</li>
+  <li>Sounds are off unless she turns them on with the speaker button at the top. Read aloud is a separate switch in Settings.</li>
   <li>This is a planning tool. It doesn’t replace her feeding therapist, dietitian or doctor.</li></ul></section>`;
   if(!parent)return `<h1>For grown-ups</h1><section class="card"><h2>Grown-up tools</h2><p>${S.pin?'Enter your PIN to approve menus, change meals, add foods and export notes.':'Set a 4-digit PIN. It keeps approving menus, changing meals, adding foods and exporting notes for grown-ups only.'}</p><div><button class="btn go" data-act="unlock">${S.pin?'Unlock':'Set a PIN'}</button></div></section>${how}`;
   const w=S.wk[weekStart]||{},ds=weekDays(),bad=ds.filter(d=>!planned(d));
   const box=k=>exportText&&exportKind===k?`<textarea readonly aria-label="Text to copy">${esc(exportText)}</textarea>`:'';
   const grp=(l,fs)=>fs.length?`<h3>${l}</h3><div class="pick">${fs.map(f=>`<button data-act="editfood" data-id="${f.id}"><span class="e">${esc(f.emoji)}</span>${esc(f.name)}</button>`).join('')}</div>`:'';
-  const safe=S.foods.filter(f=>f.kind==='safe');
-  return `<h1>For grown-ups</h1>
+  const safe=S.foods.filter(f=>f.kind==='safe'),chains=S.foods.filter(f=>f.kind==='explore');
+  const bd=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):-1,ps=patterns().filter(p=>p.r||p.y);
+  const remind=(bd<0||bd>=14)&&Object.keys(S.days).length?`<div class="note parent"><span>${bd<0?'No backup has been saved yet.':'The last backup was '+bd+' days ago.'} Everything lives on this device only, so save a backup file in Settings at the bottom of this page.</span></div>`:'';
+  return `<h1>For grown-ups</h1>${remind}
   ${weekNav('h2')}
   <section class="card"><h2>Menu approval</h2><p>${w.ok?'<b>Approved.</b> The menu is locked for her. You can still edit any meal.':w.sent?'<b>She sent this week for approval.</b>':'She hasn’t sent this week yet.'} ${bad.length?bad.length+' day'+(bad.length>1?'s':'')+' still '+(bad.length>1?'have':'has')+' something to fix: '+bad.map(d=>dayName(d).slice(0,3)).join(', ')+'.':'All seven days follow the menu rules.'}</p>
-  <div class="row">${approveBtn()}<a class="btn sm" href="#week">Look at the menu</a></div>
+  <details ${w.sent&&!w.ok?'open':''}><summary><b>This week’s menu at a glance</b></summary>${weekSummary()}</details>
+  <div class="row">${approveBtn()}<a class="btn sm" href="#week">Open the full menu</a></div>
   <p class="soft">To change a meal, tap it on the Today or My Week tab while grown-up mode is on. There is a spot to say why, and it is saved with the weekly notes.</p></section>
   <section class="card"><h2>Weekly notes</h2><p class="soft">Everything from this week in one place: the menu, her green, yellow and red marks and what she said about them, food chain tries, and notes from both of you.</p>
   <div class="row"><button class="btn sm" data-act="note" data-day="${ds.includes(today())?today():ds[0]}">Add a note</button><button class="btn sm" data-act="copy" data-k="notes">Copy weekly notes</button><button class="btn sm ghost" data-act="show" data-k="notes">${box('notes')?'Hide':'Show here'}</button></div>${box('notes')}</section>
@@ -969,23 +1074,33 @@ function viewGrown(){
   <div class="dates"><label class="f" for="rfrom">From<input id="rfrom" type="date" data-r="from" value="${range.from}"></label><label class="f" for="rto">To<input id="rto" type="date" data-r="to" value="${range.to}"></label></div>
   <div class="row"><button class="btn sm" data-act="copy" data-k="report">Copy report</button><button class="btn sm ghost" data-act="show" data-k="report">${box('report')?'Hide':'Show here'}</button><button class="btn sm" data-act="csv">Save as spreadsheet</button></div>${box('report')}
   ${exportText&&exportKind==='csv'?`<p class="soft">If no file appeared, copy this text and paste it into a spreadsheet.</p>${box('csv')}`:''}</section>
+  <section class="card"><h2>Patterns</h2><p class="soft">Foods she marked yellow or red, most often first, with what she said she didn’t like. Uses the report dates above, or everything if they are empty. It is also added to the end of the report.</p>
+  ${ps.length?`<ul class="plain">${patternsText().split('\n').map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<p>No yellow or red marks in these dates yet.</p>'}</section>
   <section class="card"><div class="row sp"><h2>Her foods</h2><div class="row"><button class="btn sm" data-act="newfood" data-kind="safe">+ Green food</button><button class="btn sm" data-act="newfood" data-kind="explore">+ Chain food</button></div></div>
   <p class="soft">Tap a food to edit or remove it.</p>
-  ${MEALS.map(([m,l])=>grp(l,safe.filter(f=>f.meals.includes(m)))).join('')}${grp('Food chain foods',S.foods.filter(f=>f.kind==='explore'))}</section>
+  ${MEALS.map(([m,l])=>grp(l,safe.filter(f=>f.meals.includes(m)))).join('')}${grp('Food chain foods ('+chains.length+' to try)',chains)}
+  ${chains.length?'':'<p><b>There are no chain foods left to try.</b> Days can be planned without one until you add more.</p>'}</section>
   <section class="card"><h2>Gems</h2><p>She has ${S.paws} ${gem}</p><div class="row"><button class="btn sm" data-act="gems" data-n="10">+10</button><button class="btn sm" data-act="gems" data-n="50">+50</button><button class="btn sm" data-act="gems" data-n="500">+500</button><button class="btn sm ghost" data-act="gems" data-n="-10">−10</button><button class="btn sm ghost" data-act="gems" data-n="-100000">Set to 0</button></div></section>
   ${how}
   <section class="card"><h2>Settings</h2><p>${sync}</p>
   <h3>Backup</h3><p class="soft">A backup file holds everything in the app: menus, marks, notes, gems, animals and foods. Save one now and then, and use Restore to bring it all back on a new device.</p>
+  <p class="soft">Last backup: ${bd<0?'never':bd===0?'today':bd+' day'+(bd>1?'s':'')+' ago'}.</p>
   <div class="row"><button class="btn sm" data-act="backup">Save a backup file</button><button class="btn sm ghost" data-act="restore">Restore from a backup</button></div>
   ${exportText&&exportKind==='backup'?`<p class="soft">If no file appeared, copy all of this text and keep it somewhere safe. You can paste it back in with Restore.</p>${box('backup')}`:''}
+  <h3>Sound</h3><p class="soft">Sounds are soft chimes when she earns gems. Read aloud speaks the buddy’s words when she taps the buddy or its speech bubble on the Today tab.</p>
+  <div class="row"><button class="btn sm" data-act="snd" aria-pressed="${S.snd}">Sounds: ${S.snd?'on':'off'}</button><button class="btn sm" data-act="talk" aria-pressed="${S.talk}">Read aloud: ${S.talk?'on':'off'}</button></div>
   <h3>PIN and starting over</h3><div class="row"><button class="btn sm" data-act="changepin">Change PIN</button><button class="btn sm ghost" data-act="reset">${armed==='reset'?'Tap again to erase everything':'Start over from scratch'}</button></div></section>`;
 }
 const route=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'today'};
 function render(){
   const r=route();
   $('#gemcount').textContent=S.paws;
-  $('#tabs').innerHTML=TABS.map(([id,l,ic])=>`<a href="#${id}" ${r===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)">${ic}</svg>${l}</a>`).join('');
+  const sb=$('#sndb');sb.setAttribute('aria-pressed',S.snd);sb.setAttribute('aria-label',S.snd?'Sounds are on. Tap to turn off.':'Sounds are off. Tap to turn on.');
+  sb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 9.500v5h3.500l5 4V5.500l-5 4z" fill="currentColor"/>${S.snd?'<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>':'<path d="M16 9.500l5 5M21 9.500l-5 5"/>'}</svg>`;
+  const pend=Object.values(S.wk).some(w=>w&&w.sent&&!w.ok); /* a week is waiting for a grown-up */
+  $('#tabs').innerHTML=TABS.map(([id,l,ic])=>`<a href="#${id}" ${r===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)">${ic}</svg>${l}${id==='grownups'&&pend?'<i class="dot" role="img" aria-label="A week is waiting for approval"></i>':''}</a>`).join('');
   const tr=$('.tray'),sl=tr?tr.scrollLeft:0;
+  $('#view').className='v-'+r;
   $('#view').innerHTML=(parent?'<div class="pbar"><span>Grown-up mode is on</span><button class="btn sm" data-act="lock">Lock</button></div>':'')+{today:viewToday,week:viewWeek,trails:viewTrails,buddy:viewBuddy,grownups:viewGrown}[r]();
   const t2=$('.tray');if(t2&&sl)t2.scrollLeft=sl;
 }
@@ -1028,7 +1143,10 @@ function washFx(sp){if(!awake(sp))return;wiggle(sp);let h='';for(let i=0;i<9;i++
 
 /* ---------- sheets ---------- */
 function renderSheet(){
-  const el=$('#sheet'); if(!sheet){el.innerHTML='';return}
+  const el=$('#sheet');
+  if(sheet&&sheet.type==='chain'&&!food(sheet.id))sheet=null;
+  document.body.style.overflow=sheet?'hidden':''; /* the page behind a sheet stays put */
+  if(!sheet){el.innerHTML='';return}
   let h='';
   const whyBox=()=>parent?`<label class="f" for="why">Why did it change? <span class="soft">Optional. Saved with the weekly notes.</span><input id="why" data-f="why" value="${esc(sheet.draft.why)}" maxlength="160" autocomplete="off"></label>`:'';
   if(sheet.type==='pick'){
@@ -1047,17 +1165,34 @@ function renderSheet(){
   if(sheet.type==='pickex'){
     const x=peek(sheet.day),cur=x.ex,list=S.foods.filter(f=>f.kind==='explore').sort((a,b)=>tries(a.id).length-tries(b.id).length);
     h=`<h2>Food chain food for ${dayName(sheet.day)}</h2><p class="soft">Pick one. Each is a food you already like with one small thing changed.</p>
-    ${list.map(f=>{const p=food(f.cousinOf);return `<button class="exopt ${cur===f.id?'on':''}" data-act="setex" data-id="${f.id}"><span class="e">${esc(f.emoji)}</span><span><b>${esc(f.name)}</b> <span class="stamps" style="display:inline-flex">${gem} ${p?5:3}</span><br><span class="soft">${p?'From '+esc(p.name):''}${p&&f.diff?' · ':''}${esc(f.diff)}</span></span></button>`}).join('')||'<p>No food chain foods yet.</p>'}
+    ${list.map(f=>{const p=food(f.cousinOf);return `<button class="exopt ${cur===f.id?'on':''}" data-act="setex" data-id="${f.id}"><span class="e">${esc(f.emoji)}</span><span><b>${esc(f.name)}</b> <span class="stamps" style="display:inline-flex">${gem} ${p?5:3}</span><br><span class="soft">${p?'From '+esc(p.name):''}${p&&f.diff?' · ':''}${esc(f.diff)}</span></span></button>`}).join('')||'<p>There are no chain foods to try right now. Ask a grown-up to add new ones.</p>'}
     ${cur?`<p><b>Which meal will it go in?</b> <span class="soft">It moves into that meal on the menu.</span></p><div class="pick">${SLOTS.filter(([k])=>food(cur).meals.includes(MEALOF[k])||x.exat===k||parent).map(([k])=>`<button class="${x.exat===k?'on':''}" data-act="exat" data-k="${k}">${SLOTNAME[k]}</button>`).join('')}</div>`:''}
     ${whyBox()}<div class="row sp">${parent?'<button class="btn sm" data-act="newfood" data-kind="explore">+ New chain food</button>':'<span></span>'}<button class="btn go" data-act="close">Done</button></div>`;
   }
   if(sheet.type==='why'){
-    const r=(peek(sheet.day).rate||{})[sheet.slot]||{},fs=slotAll(sheet.day,sheet.slot).map(food);
-    h=`<h2>${SLOTNAME[sheet.slot]} was ${r.c==='r'?'red':'yellow'}</h2><p class="soft">Thanks for telling the truth. This helps a lot. Tap anything that fits, or skip it.</p>
-    ${fs.length>1?`<p><b>Which food was it?</b></p><div class="pick">${fs.map(f=>`<button class="${(r.foods||[]).includes(f.id)?'on':''}" data-act="whytog" data-k="foods" data-v="${f.id}"><span class="e">${esc(f.emoji)}</span>${esc(f.name)}</button>`).join('')}</div>`:''}
-    ${whyHTML(r,'whytog')}
+    const r=(peek(sheet.day).rate||{})[sheet.slot]||{},fs=slotAll(sheet.day,sheet.slot).map(food),g=r.c==='g';
+    h=`<h2>${SLOTNAME[sheet.slot]} was ${CNAME[r.c]||''}</h2><p class="soft">Thanks for telling me. This helps a lot. Tap anything that fits, or skip it.</p>
+    ${!g&&fs.length>1?`<p><b>Which food was it?</b></p><div class="pick">${fs.map(f=>`<button class="${(r.foods||[]).includes(f.id)?'on':''}" data-act="whytog" data-k="foods" data-v="${f.id}"><span class="e">${esc(f.emoji)}</span>${esc(f.name)}</button>`).join('')}</div>`:''}
+    ${g?`<p><b>What did you like?</b></p><div class="pick">${YEP.filter(v=>v!=='Nothing this time').map(v=>`<button class="${(r.yes||[]).includes(v)?'on':''}" data-act="whytog" data-k="yes" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`:whyHTML(r,'whytog')}
     <label class="f" for="wnote">Anything else?<input id="wnote" data-f="note" value="${esc(sheet.draft.note)}" maxlength="160" autocomplete="off" placeholder="You can leave this empty"></label>
     <div class="row sp"><span></span><button class="btn go" data-act="close">Done</button></div>`;
+  }
+  if(sheet.type==='buy'){
+    const k=sheet.kind,it=k==='wear'?WEAR.find(w=>w.id===sheet.id):k==='scene'?SCENES.find(a=>a.id===sheet.id):ITEMS.find(a=>a.id===sheet.id);
+    const pic=k==='wear'?petSVG(Object.assign(petObj(S.active),{wearing:[sheet.id]})):k==='scene'?thumb(sheet.id):icon(sheet.id);
+    h=`<h2 style="text-align:center">${esc(it.n)}</h2><div class="buyp">${pic}</div>
+    <p style="text-align:center"><b>Get it for ${sheet.price} ${gem}?</b><br><span class="soft">You have ${S.paws} gems. You’ll have ${S.paws-sheet.price} left.</span></p>
+    <div class="row" style="justify-content:center"><button class="btn" data-act="close">Not now</button><button class="btn go" data-act="buy">Get it</button></div>`;
+  }
+  if(sheet.type==='chain'){
+    const f=food(sheet.id),par=food(f.cousinOf),ts=tries(f.id).slice().reverse(),t=today(),x=peek(t),links=S.foods.filter(a=>a.cousinOf===f.id).length;
+    const ex=f.kind==='explore',isToday=x.ex===f.id,locked=wkOf(t).ok&&!parent,busy=!!x.log&&!isToday;
+    const about=ex?(par?'Next link after '+par.name+'. ':'')+(f.diff?'What’s different: '+f.diff+'.':''):(f.grad?'A new green food.':'A green food.')+(links?' '+links+' chain food'+(links>1?'s start':' starts')+' here.':'');
+    h=`<h2>${esc(f.emoji)} ${esc(f.name)}</h2>${about?`<p class="soft">${esc(about)}</p>`:''}
+    <h3>${ts.length?'Every time you tried it':ex?'Not tried yet':''}</h3>
+    ${ts.length?`<ul class="plain">${ts.map(d=>{const l=S.days[d].log,s=STEPS.find(a=>a[0]===l.step);return `<li><b>${dayName(d)}, ${shortDate(d)}:</b> ${s?s[1]:''}${CNAME[l.c]?' · '+CNAME[l.c]:''}</li>`}).join('')}</ul>`:ex?'<p class="soft">Whenever you’re ready. Looking counts.</p>':''}
+    ${ex?(isToday?'<p><b>This is today’s chain food.</b></p>':busy?'<p class="soft">You already explored a chain food today.</p>':locked?'<p class="soft">This week is approved. Ask a grown-up to change today’s chain food.</p>':''):''}
+    <div class="row sp">${parent?`<button class="btn sm" data-act="editfood" data-id="${f.id}">Edit food</button>`:'<span></span>'}<div class="row">${ex&&!isToday&&!busy&&!locked?`<button class="btn sun" data-act="trytoday" data-id="${f.id}">Try this today</button>`:''}<button class="btn go" data-act="close">Done</button></div></div>`;
   }
   if(sheet.type==='note'){
     const d=sheet.draft,ds=weekDays();
@@ -1100,6 +1235,7 @@ function renderSheet(){
     <div class="swatches" role="group" aria-label="Color">${COLORS.map((c,i)=>`<button class="${d.color===c?'on':''}" style="background:${c}" data-act="color" data-c="${c}" aria-label="Color ${i+1}"></button>`).join('')}</div>
     <label class="f" for="bname">Name<input id="bname" data-f="name" value="${esc(d.name)}" maxlength="20" autocomplete="off" placeholder="Biscuit, Luna, Mochi…"></label>
     ${m==='adopt'?'':`<label class="f" for="kname">Your name<input id="kname" data-f="kid" value="${esc(d.kid)}" maxlength="20" autocomplete="off"></label>`}
+    ${m==='first'?`<p><b>Do you want sounds?</b> <span class="soft">You can change this any time with the speaker button at the top.</span></p><div class="seg"><button class="${d.snd?'':'on'}" data-act="sndpick" data-v="0" aria-pressed="${!d.snd}">Quiet</button><button class="${d.snd?'on':''}" data-act="sndpick" data-v="1" aria-pressed="${!!d.snd}">Sounds on</button></div>`:''}
     <div class="row sp">${m==='first'?'<span></span>':'<button class="btn sm" data-act="close">Cancel</button>'}<button class="btn go" data-act="savebuddy">${m==='first'?'Let’s go':m==='adopt'?'Bring home for '+PETPRICE+' gems':'Save'}</button></div>`;
   }
   el.innerHTML=`<div class="scrim" data-scrim="1"><div class="sheet" role="dialog" aria-modal="true">${h}</div></div>`;
@@ -1120,7 +1256,7 @@ function shut(){
       addNote(s.day,{who:'parent',slot:ex?'ex':s.slot,text:'Changed from '+nm(s.before)+' to '+nm(now)+(why?'. Why: '+why:'')});touch()}
     else if(parent&&why){addNote(s.day,{who:'parent',slot:ex?'ex':s.slot,text:why});touch()}
   }
-  if(s&&s.type==='why'){const r=(peek(s.day).rate||{})[s.slot],n=(s.draft.note||'').trim();if(r&&n!==(r.note||'')){r.note=n;touch()}}
+  if(s&&s.type==='why'){const r=(peek(s.day).rate||{})[s.slot],n=(s.draft.note||'').trim();if(r&&n!==(r.note||'')){r.note=n;if(n)whyPay(s.day,s.slot);touch()}}
   renderSheet();
 }
 
@@ -1140,6 +1276,11 @@ const ACT={
   exat(d){const x=day(sheet.day);x.exat=x.exat===d.k?null:d.k;checkPlan(sheet.day);touch();renderSheet()},
   surprise(d){if(lockedMsg(d.day))return;const x=day(d.day);let n=0;
     const rnd=a=>a[Math.floor(Math.random()*a.length)];
+    if(planned(d.day)){ /* a full day: a second tap clears it and deals a new one, leaving alone anything she has already marked */
+      if(armed!=='shuf'+d.day){armed='shuf'+d.day;render();return}
+      armed='';const rated=k=>!!(x.rate&&x.rate[k]&&x.rate[k].c);
+      for(const [k] of SLOTS)if(!rated(k))x.m[k]=[];
+      if(!x.log&&!(x.exat&&rated(x.exat))){x.ex=null;x.exat=null}}
     const pool=(k,g)=>S.foods.filter(f=>f.kind==='safe'&&f.meals.includes(MEALOF[k])&&(!g||f.g===g)&&!x.m[k].includes(f.id)&&!clash(d.day,k,f.id));
     if(!food(x.ex)){const e=S.foods.filter(f=>f.kind==='explore');
       if(e.length){const m=Math.min(...e.map(f=>tries(f.id).length));x.ex=rnd(e.filter(f=>tries(f.id).length===m)).id;x.log=null;x.exat=null;n++}}
@@ -1147,23 +1288,29 @@ const ACT={
       const free=o.filter(k=>!(x.m[k]||[]).filter(food).length);if(o.length){x.exat=rnd(free.length?free:o);n++}}
     for(const [k] of SLOTS){x.m[k]=(x.m[k]||[]).filter(food);
       if(MEALOF[k]==='s'){for(const g of ['fv','carb'])if(!slotAll(d.day,k).map(food).some(f=>f.g===g)){const p=pool(k,g);if(p.length){x.m[k].push(rnd(p).id);n++}}}
-      else if(!slotAll(d.day,k).length){const p=pool(k);if(p.length){x.m[k].push(rnd(p).id);n++}}}
+      else if(!x.m[k].length){const p=pool(k);if(p.length){x.m[k].push(rnd(p).id);n++}}} /* a meal holding only the chain food still gets a familiar food beside it */
     if(!n){toast(planned(d.day)?'This day is already full':'Nothing fits by itself. Tap a meal to fix it.');return}
     checkPlan(d.day);touch()},
   week(d){weekStart=addDays(weekStart,7*Number(d.n));exportText='';const g=route()==='grownups';render();if(!g)window.scrollTo(0,0)},
-  rate(d){const t=today(),x=day(t);if(!slotAll(t,d.slot).length)return;x.rate=x.rate||{};x.er=x.er||{};
-    const r=x.rate[d.slot]||(x.rate[d.slot]={c:'',no:[],yes:[],foods:[],note:''});r.c=d.c;r.at=Date.now();
-    const paid=Number(x.er[d.slot])||0,want=d.c==='g'?1:3;if(want>paid){x.er[d.slot]=want;award(want-paid,'Thanks for telling me about '+SLOTNAME[d.slot].toLowerCase())}
+  /* a light for today or yesterday. Any colour pays the same 2 gems, once. Tapping the chosen light again opens "tell me more". */
+  rate(d){const t=d.day||today();if(t!==today()&&t!==addDays(today(),-1))return;if(!slotAll(t,d.slot).length||!CNAME[d.c])return;
+    const x=day(t);x.rate=x.rate||{};x.er=x.er||{};
+    const r=x.rate[d.slot]||(x.rate[d.slot]={c:'',no:[],yes:[],foods:[],note:''});
+    const openWhy=()=>{sheet={type:'why',day:t,slot:d.slot,draft:{note:r.note||''}};renderSheet()};
+    if(r.c===d.c){openWhy();return}
+    r.c=d.c;r.at=Date.now();if(d.c==='g'){r.no=[];r.foods=[]}
+    if(!x.er[d.slot]){x.er[d.slot]=2;award(2,'Thanks for telling me about '+SLOTNAME[d.slot].toLowerCase())}
     touch();
-    if(d.c!=='g'){sheet={type:'why',day:t,slot:d.slot,draft:{note:r.note||''}};renderSheet()}},
-  whytog(d){const r=(day(sheet.day).rate||{})[sheet.slot];if(!r)return;const a=r[d.k]=r[d.k]||[],i=a.indexOf(d.v);i>=0?a.splice(i,1):a.push(d.v);touch();renderSheet()},
+    /* let the gem land before the question slides up */
+    if(d.c!=='g')setTimeout(()=>{const n=(peek(t).rate||{})[d.slot];if(!sheet&&route()==='today'&&n&&n.c===d.c)openWhy()},900)},
+  whytog(d){const r=(day(sheet.day).rate||{})[sheet.slot];if(!r)return;const a=r[d.k]=r[d.k]||[],i=a.indexOf(d.v);i>=0?a.splice(i,1):a.push(d.v);whyPay(sheet.day,sheet.slot);touch();renderSheet()},
   exwhy(d){const x=day(today());if(!x.log)return;const a=x.log[d.k]=x.log[d.k]||[],i=a.indexOf(d.v);i>=0?a.splice(i,1):a.push(d.v);touch()},
   note(d){sheet={type:'note',draft:{day:d.day||today(),text:''}};renderSheet();setTimeout(()=>{const i=$('#ntext');i&&i.focus()},30)},
   savenote(){const dr=sheet.draft,t=dr.text.trim();if(!t){toast('Write something first');return}addNote(dr.day,{who:parent?'parent':'kid',text:t});sheet=null;touch();renderSheet();toast('Note saved')},
   delnote(d){if(!parent)return;const x=day(d.day);if(x.notes){x.notes.splice(Number(d.i),1);touch()}},
   sendweek(){if(!weekDays().every(planned)){toast('Some days still need something');return}
-    const w=S.wk[weekStart]=S.wk[weekStart]||{};w.sent=Date.now();if(!w.paid){w.paid=true;award(25,'Week planned and sent!')}touch()},
-  approve(){if(!parent)return;const w=S.wk[weekStart]=S.wk[weekStart]||{};w.ok=Date.now();if(!w.sent)w.sent=w.ok;touch();toast('Week approved')},
+    const w=S.wk[weekStart]=S.wk[weekStart]||{};w.sent=Date.now();if(!w.paid){w.paid=true;award(25,'Week planned and sent!',true)}else cheer('Week sent!');touch()},
+  approve(){if(!parent)return;const w=S.wk[weekStart]=S.wk[weekStart]||{};w.ok=Date.now();w.told=false;if(!w.sent)w.sent=w.ok;touch();toast('Week approved')},
   reopen(){if(!parent)return;const w=S.wk[weekStart];if(w){w.ok=null;w.sent=null}touch();toast('Week reopened')},
   gonext(){weekStart=planWeek();if(route()==='week'){render();window.scrollTo(0,0)}else location.hash='week'},
   unlock(){sheet={type:'pin',mode:S.pin?'unlock':'set',draft:{pin:'',first:''}};renderSheet()},
@@ -1172,26 +1319,25 @@ const ACT={
     if(d.k==='x'){dr.pin=dr.pin.slice(0,-1);renderSheet();return}
     dr.pin+=d.k;if(dr.pin.length<4){renderSheet();return}
     if(sheet.mode==='unlock'){
-      if(dr.pin===S.pin){parent=true;sheet=null;render();renderSheet();toast('Grown-up mode is on')}
+      if(dr.pin===S.pin){parent=true;idle();sheet=null;render();renderSheet();toast('Grown-up mode is on')}
       else{dr.pin='';sheet.err='That PIN didn’t match. Try again.';renderSheet()}
       return}
     if(!dr.first){dr.first=dr.pin;dr.pin='';renderSheet();return}
-    if(dr.first===dr.pin){S.pin=dr.pin;parent=true;sheet=null;touch();renderSheet();toast('PIN saved. Grown-up mode is on')}
+    if(dr.first===dr.pin){S.pin=dr.pin;parent=true;idle();sheet=null;touch();renderSheet();toast('PIN saved. Grown-up mode is on')}
     else{dr.first='';dr.pin='';sheet.err='Those didn’t match. Start again.';renderSheet()}},
-  lock(){parent=false;exportText='';render()},
+  lock(){lockNow()},
   gems(d){if(!parent)return;S.paws=Math.max(0,S.paws+Number(d.n));touch()},
   log(d){const x=day(today()),f=food(x.ex);if(!f)return;const prev=x.log;
-    x.log=Object.assign({},prev,{step:d.step,feel:d.step==='none'?null:(prev&&prev.feel)||null,at:Date.now()});
-    if(d.step==='none'){x.log.c=null;if(f.grad===today()){f.kind='explore';delete f.grad}}
+    x.log=Object.assign({},prev,{step:d.step,at:Date.now()});
+    if(!FAR.includes(d.step)){x.log.c=null;x.log.feel=null} /* the colour only belongs to a real taste */
     if(d.step==='none'){if(!x.rl&&!x.rn){x.rn=true;award(1,'Thanks for checking in')}}
     else if(!x.rl){x.rl=true;food(f.cousinOf)?award(5,'You tried a food chain food!'):award(3,'You tried a new food!')}
     touch()},
-  exrate(d){const x=day(today()),f=food(x.ex);if(!x.log||x.log.step==='none'||!f)return;x.log.c=d.c;x.log.feel={g:'yum',y:'unsure',r:'no'}[d.c];
-    if(d.c==='g'&&f.kind==='explore'){f.kind='safe';f.grad=today();if(!f.gp){f.gp=true;award(7,f.name+' is a green food now!')}}
-    else if(d.c!=='g'&&f.grad===today()){f.kind='explore';delete f.grad}
+  /* marking a tasted chain food. Green no longer makes it a green food by itself: three greens, then a grown-up says yes (grad). */
+  exrate(d){const x=day(today()),f=food(x.ex);if(!x.log||!FAR.includes(x.log.step)||!f||!CNAME[d.c])return;x.log.c=d.c;x.log.feel={g:'yum',y:'unsure',r:'no'}[d.c];
+    if(d.c==='g'){x.log.no=[];if(f.kind==='explore'&&goodTries(f.id)===3&&!f.rdy){f.rdy=true;cheer(f.name+' is ready to be a green food. Tell a grown-up!')}}
     touch()},
-  feel(d){const x=day(today());if(!x.log)return;x.log.feel=x.log.feel===d.feel?null:d.feel;touch()},
-  grad(d){const f=food(d.id);if(!f||!parent)return;f.kind='safe';f.grad=today();if(!f.gp){f.gp=true;award(7,f.name+' is a green food now!')}touch()},
+  grad(d){const f=food(d.id);if(!f||!parent)return;f.kind='safe';f.grad=today();if(!f.gp){f.gp=true;award(7,f.name+' is a green food now!',true)}touch()},
   newfood(d){if(!parent){toast('Only a grown-up can add foods');return}openFood(null,d.kind,d.cousin)},
   editfood(d){if(!parent)return;openFood(d.id)},
   fmeal(d){const a=sheet.draft.meals,i=a.indexOf(d.m);i>=0?a.splice(i,1):a.push(d.m);renderSheet()},
@@ -1215,11 +1361,13 @@ const ACT={
       S.out=S.out.filter(x=>x!==sp);snooze.delete(sp);for(const q of Object.values(S.place))if(q.by===sp)delete q.by;if(S.active===sp)S.active=S.out[0]}
     else{S.out.push(sp);S.active=sp}
     sel=null;softShop()},
-  wear(d){const w=WEAR.find(x=>x.id===d.id),p=S.pets[S.active];if(!w||!p||!spend(w.id,w.p))return;
+  wear(d){const w=WEAR.find(x=>x.id===d.id),p=S.pets[S.active];if(!w||!p||wantBuy('wear',w.id,w.p))return;
     const on=p.wearing.includes(w.id);
     p.wearing=p.wearing.filter(id=>id!==w.id&&WEAR.find(x=>x.id===id).z!==w.z);if(!on)p.wearing.push(w.id);touch()},
-  scene(d){const x=SCENES.find(a=>a.id===d.id);if(!x||!spend(x.id,x.p))return;S.scene=x.id;touch()},
-  item(d){const i=ITEMS.find(a=>a.id===d.id);if(!i||!spend(i.id,i.p))return;
+  scene(d){const x=SCENES.find(a=>a.id===d.id);if(!x||wantBuy('scene',x.id,x.p))return;S.scene=x.id;touch()},
+  buy(){const s=sheet;if(!s||s.type!=='buy')return;sheet=null;renderSheet();if(!spend(s.id,s.price))return;
+    ACT[s.kind]({id:s.id});toast('It’s yours!');confetti(20);tone('buy')},
+  item(d){const i=ITEMS.find(a=>a.id===d.id);if(!i||wantBuy('item',i.id,i.p))return;
     if(S.placed.includes(i.id)){S.placed=S.placed.filter(x=>x!==i.id);delete S.place[i.id];if(sel===i.id)sel=null}
     else{if(S.placed.length>=14){toast('That is a full room! Put something away first.');touch();return}
       S.place[i.id]=spot(i.id,S.placed.length);S.placed.push(i.id);sel=i.id;toStage()}
@@ -1227,7 +1375,17 @@ const ACT={
   size(d){const q=S.place[sel];if(!q)return;q.s=Math.min(2.2,Math.max(.5,+(q.s+Number(d.d)*.2).toFixed(2)));softShop()},
   putaway(){if(!sel)return;S.placed=S.placed.filter(x=>x!==sel);delete S.place[sel];sel=null;softShop()},
   feed(){const mine=ITEMS.filter(i=>i.c==='treats'&&S.owned.includes(i.id)).map(i=>i.id),all=FREEFOOD.concat(mine);feedFx(S.active,all[Math.floor(Math.random()*all.length)])},
-  water(){const sp=S.active;if(!awake(sp))return;wiggle(sp);fx(sp,[30,42,54].map((x,i)=>`<span class="fx-drop" style="left:${x}%;animation-delay:${i*.18}s">${icon('drop')}</span>`).join('')+up('heart',40,1),2400);say('Ahh, so refreshing!')},
+  petpoke(){chatN=(chatN+1)%CHAT.length;const line=asleep?'Zzz…':CHAT[chatN],b=$('.bubble');
+    if(b)b.innerHTML=`<small>${esc(petName())} says</small>${esc(line)}`;hopStage();tone('tap');speak(line)},
+  hear(){const b=$('.bubble');if(b&&b.lastChild)speak(b.lastChild.textContent)},
+  snd(){S.snd=!S.snd;touch();if(S.snd)tone('gem');toast(S.snd?'Sounds are on':'Sounds are off')},
+  talk(){if(!parent)return;S.talk=!S.talk;touch();if(S.talk)speak('Hi! I can read to you now.');else if(window.speechSynthesis)speechSynthesis.cancel()},
+  sndpick(d){sheet.draft.snd=d.v==='1';renderSheet()},
+  chaininfo(d){if(!food(d.id))return;sheet={type:'chain',id:d.id};renderSheet()},
+  trytoday(d){const f=food(d.id),t=today();if(!f||f.kind!=='explore'||lockedMsg(t))return;const x=day(t);
+    if(x.log&&x.ex!==f.id){toast('You already explored a chain food today');return}
+    if(x.ex!==f.id){x.ex=f.id;x.log=null;if(x.exat&&!f.meals.includes(MEALOF[x.exat]))x.exat=null}
+    checkPlan(t);sheet=null;touch();renderSheet();toast(f.name+' is today’s chain food');location.hash='today'},
   wash(){washFx(S.active)},
   sun(){asleep=!asleep;if(!asleep)snooze.clear();document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('night',asleep));
     document.querySelectorAll('.actor.zz').forEach(a=>{if(!asleep)a.classList.remove('zz')});
@@ -1241,11 +1399,13 @@ const ACT={
     if(m==='edit'){Object.assign(S.pets[S.active],{name,color:d.color})}
     else{S.pets[d.species]={name,color:d.color,wearing:[]};S.active=d.species;if(!S.out.includes(d.species))S.out.push(d.species);S.ppos[d.species]={x:PSPOT[(Object.keys(S.pets).length-1)%8],y:97}}
     if(m!=='adopt')S.kid=d.kid.trim();
+    if(m==='first')S.snd=!!d.snd;
     S.onboarded=true;sheet=null;touch();renderSheet();if(m==='adopt')toast(name+' has joined the family!')},
   async copy(d){exportKind=d.k;exportText=exportOf(d.k);try{await navigator.clipboard.writeText(exportText);toast('Copied')}catch(e){toast('Select the text below to copy it')}render()},
   show(d){if(exportText&&exportKind===d.k)exportText='';else{exportKind=d.k;exportText=exportOf(d.k)}render()},
   csv(){if(!parent)return;saveFile('buddy-bites-'+today()+'.csv',csvText(),'text/csv','csv')},
-  backup(){if(!parent)return;saveFile('buddy-bites-backup-'+today()+'.json',JSON.stringify({app:'buddy-bites',saved:new Date().toISOString(),state:S}),'application/json','backup')},
+  backup(){if(!parent)return;saveFile('buddy-bites-backup-'+today()+'.json',JSON.stringify({app:'buddy-bites',saved:new Date().toISOString(),state:S}),'application/json','backup')
+    .then(ok=>{if(ok){S.lastBackup=Date.now();touch()}})},
   restore(){if(!parent)return;sheet={type:'restore',draft:{text:''}};renderSheet()},
   dorestore(){if(!parent)return;let r=null;try{r=JSON.parse(sheet.draft.text)}catch(e){}
     const st=r&&(r.state||r);if(!st||st.v!==1||!Array.isArray(st.foods)||typeof st.days!=='object'){sheet.err='That doesn’t look like a Buddy Bites backup.';sheet.arm=false;renderSheet();return}
@@ -1255,13 +1415,24 @@ const ACT={
 };
 function removeFood(id){S.foods=S.foods.filter(f=>f.id!==id);for(const f of S.foods)if(f.cousinOf===id)f.cousinOf=null;
   for(const x of Object.values(S.days)){if(!x.m)continue;for(const [k] of SLOTS)x.m[k]=(x.m[k]||[]).filter(i=>i!==id);if(x.ex===id){x.ex=null;x.log=null}}}
-function openFirst(){sheet={type:'buddy',mode:'first',draft:{species:'cat',color:DEFCOL.cat,name:'',kid:''}};renderSheet()}
+function openFirst(){sheet={type:'buddy',mode:'first',draft:{species:'cat',color:DEFCOL.cat,name:'',kid:'',snd:false}};renderSheet()}
+/* ask before spending: returns true when it has taken over (a confirm sheet, or a "not enough gems" message) */
+function wantBuy(kind,id,price){if(S.owned.includes(id)||!price)return false;
+  if(S.paws<price){const n=price-S.paws;toast('You need '+n+' more gem'+(n>1?'s':'')+' for that');return true}
+  sheet={type:'buy',kind,id,price};renderSheet();return true}
+/* grown-up mode never stays open by accident: it locks after 3 minutes without a tap, or when the app has been away for a moment */
+let idleT=0,hidAt=0;
+function lockNow(){if(!parent)return;
+  if(sheet){if(['food','restore','pin'].includes(sheet.type)){sheet=null;renderSheet()}else shut()}
+  parent=false;exportText='';clearTimeout(idleT);render()}
+function idle(){clearTimeout(idleT);if(parent)idleT=setTimeout(lockNow,180000)}
 
 document.addEventListener('click',e=>{
   const hs=e.target.closest('[data-hot]');if(hs&&hs.closest('.stage.big')){poke(hs);return}
   const t=e.target.closest('[data-act]');
   if(!t){if(e.target.dataset&&e.target.dataset.scrim&&sheet&&!(sheet.type==='buddy'&&sheet.mode==='first')){if(sheet.type==='food'){sheet=sheet.back||null;renderSheet()}else shut()}return}
-  if(t.dataset.act!=='reset'&&armed){armed=''}
+  /* a "tap again" button only stays armed for its own second tap */
+  if(armed&&t.dataset.act!=='reset'&&!(t.dataset.act==='surprise'&&armed==='shuf'+t.dataset.day)){const was=armed;armed='';if(was.startsWith('shuf')&&!sheet)render()}
   ACT[t.dataset.act]&&ACT[t.dataset.act](t.dataset,t);
 });
 /* drag animals, furniture, toys and treats around the scene */
@@ -1307,12 +1478,19 @@ document.addEventListener('input',e=>{const rk=e.target.dataset&&e.target.datase
   if(e.target.dataset&&e.target.dataset.f==='text'&&sheet&&sheet.type==='restore'){sheet.draft.text=e.target.value;sheet.arm=false;return}
   const k=e.target.dataset&&e.target.dataset.f;if(k&&sheet&&sheet.draft)sheet.draft[k]=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!(sheet.type==='buddy'&&sheet.mode==='first'))shut()});
-document.addEventListener('change',e=>{if(!(e.target.dataset&&e.target.dataset.restore)||!sheet||sheet.type!=='restore')return;
+document.addEventListener('pointerdown',()=>{wake();idle()},true);
+document.addEventListener('keydown',idle,true);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hidAt=Date.now();return}
+  if(parent&&hidAt&&Date.now()-hidAt>20000)lockNow();
+  hidAt=0;tellApproved()});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.r){render();return} /* report dates changed: refresh Patterns */
+  if(!(e.target.dataset&&e.target.dataset.restore)||!sheet||sheet.type!=='restore')return;
   const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{if(sheet&&sheet.type==='restore'){sheet.draft.text=t;sheet.arm=false;sheet.err='';renderSheet()}})});
 window.addEventListener('hashchange',()=>{armed='';sel=null;render();window.scrollTo(0,0)});
 
 render();
-if(!S.onboarded)openFirst();
+if(!S.onboarded)openFirst();else tellApproved();
 initSync();
 window.BuddyBitesReady=true;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -1334,7 +1512,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catc
   document.body.innerHTML='<div style="max-width:520px;margin:0 auto;padding:40px 8px;font-family:system-ui,-apple-system,sans-serif;color:#1f3347">'
     +'<h2 style="margin:0 0 12px">Reloading Buddy Bites</h2>'
     +'<p style="margin:0;line-height:1.5">The app did not finish loading, so it is clearing its saved copy and trying again.<br><br><b>Menus, gems, animals and notes are safe.</b> This only clears the saved app code.</p>'
-    +'<button id="bb-heal" style="margin-top:22px;width:100%;min-height:52px;border-radius:14px;border:2.5px solid #1f3347;background:#ff6b5e;color:#fff;font-size:17px;font-weight:800">Reload now</button></div>';
+    +'<button id="bb-heal" style="margin-top:22px;width:100%;min-height:52px;border-radius:14px;border:2.5px solid #1f3347;background:#cf4032;color:#fff;font-size:17px;font-weight:800">Reload now</button></div>';
   document.getElementById('bb-heal').onclick=heal;
   /* reload by itself once per visit, then leave it to the button so it can never loop */
   try{if(!sessionStorage.getItem('bb-healed')){sessionStorage.setItem('bb-healed','1');heal()}}catch(e){}

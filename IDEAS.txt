@@ -1,0 +1,27 @@
+Buddy Bites: ideas saved for later
+==================================
+From the UI/UX review on 2026-12-06. Not built yet. In the order the reviewer would build them.
+
+1. Something to do after the shop runs out (medium to large)
+   The whole shop costs about 1,465 gems and a normal week earns roughly 95 to 165,
+   so everything is bought in about 9 to 15 weeks. After that gems have nowhere to go.
+   Idea: a sticker album that fills from planning and checking in, not from how eating went.
+
+2. Hide-and-seek mini-game (medium)
+   The buddy hides behind the tappable things already drawn in each scene
+   (the tree, the tent, the barn door...). Reuses art that exists.
+
+3. "Can we swap?" on an approved week (medium)
+   A request button that leaves a note for the grown-up, so a locked menu never
+   feels like a trap. Check with her feeding therapist before building.
+
+Deliberately NOT to build
+   Streaks, daily login rewards, limited-time shop items, or any hunger or sadness
+   for the buddy. They add pressure, which is the opposite of what this app is for.
+
+Open questions for her feeding therapist
+   - The rule for a chain food becoming a green food. Today: three green marks after
+     a real taste, then a grown-up confirms (7 gems).
+   - Gems for meal lights. Today: 2 for any colour, 1 more for saying why.
+   - "Surprise me" always puts a familiar food beside the chain food.
+   - The treats in the shop are nearly all sweets.

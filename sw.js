@@ -1,7 +1,7 @@
 // sw.js — saves the app and its fonts on the device so it opens offline.
 // RELEASES: bump the number in CACHE every time you ship a change, or the
 // home-screen app keeps showing the old saved copy.
-const CACHE = 'buddy-bites-v1';
+const CACHE = 'buddy-bites-v2';
 const SHELL = [
   './',
   './index.html',
